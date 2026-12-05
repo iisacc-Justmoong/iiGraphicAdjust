@@ -48,7 +48,7 @@ Positive temperature increases red gain to `1+0.25*temperature` and decreases bl
 
 `addNoise(view,NoiseOptions)` adds samples to encoded RGB and clips to `[0,1]`. Amount `[0,1]` means half-range for Uniform samples and standard deviation for Gaussian samples. The requested Gaussian deviation describes noise before clipping. Monochromatic noise adds the same scalar to each RGB channel; color noise draws three separate scalars. Alpha and zero-alpha RGB remain unchanged.
 
-A 64-bit seed and pixel index are hashed into a private per-pixel SplitMix64 state. Uniform samples use a fixed integer-to-open-interval conversion; Gaussian samples use Box–Muller. There is no global random generator. Identical settings and inputs reproduce output within the same build/runtime. Cross-platform transcendental math may differ in the last bits; pixel equality across different standard libraries is not guaranteed. Neutral noise returns an exact copy.
+A 64-bit seed and pixel index are hashed into a private per-pixel SplitMix64 state. The mutable state uses the exact `std::uint64_t` type on each platform, regardless of whether that type aliases unsigned long or unsigned long long. Uniform samples use a fixed integer-to-open-interval conversion; Gaussian samples use Box–Muller. There is no global random generator. Identical settings and inputs reproduce output within the same build/runtime. Cross-platform transcendental math may differ in the last bits; pixel equality across different standard libraries is not guaranteed. Neutral noise returns an exact copy.
 
 ## Blending
 

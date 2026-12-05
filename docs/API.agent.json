@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "docs/API.md",
-    "sha256": "772441dd2a79525e7da1cb4b35dcd1add52a472d81bd5f321a04d07e850e0148",
-    "bytes": 7108,
+    "sha256": "54dd6bf24de3c21730b992aed3ec846d689222b4842cc6a7b19288c904a0979c",
+    "bytes": 7257,
     "line_count": 63,
     "encoding": "utf-8",
     "language": "en"
@@ -374,7 +374,7 @@
       "kind": "paragraph",
       "start_line": 51,
       "end_line": 51,
-      "raw": "A 64-bit seed and pixel index are hashed into a private per-pixel SplitMix64 state. Uniform samples use a fixed integer-to-open-interval conversion; Gaussian samples use Box–Muller. There is no global random generator. Identical settings and inputs reproduce output within the same build/runtime. Cross-platform transcendental math may differ in the last bits; pixel equality across different standard libraries is not guaranteed. Neutral noise returns an exact copy.\n"
+      "raw": "A 64-bit seed and pixel index are hashed into a private per-pixel SplitMix64 state. The mutable state uses the exact `std::uint64_t` type on each platform, regardless of whether that type aliases unsigned long or unsigned long long. Uniform samples use a fixed integer-to-open-interval conversion; Gaussian samples use Box–Muller. There is no global random generator. Identical settings and inputs reproduce output within the same build/runtime. Cross-platform transcendental math may differ in the last bits; pixel equality across different standard libraries is not guaranteed. Neutral noise returns an exact copy.\n"
     },
     {
       "id": "b000036",
