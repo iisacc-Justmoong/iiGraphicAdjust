@@ -1,5 +1,6 @@
 #include <iiGraphicAdjust/Tone.h>
 #include "Internal.h"
+#include "../Masks/MaskInternal.h"
 #include <array>
 
 namespace iiGraphicAdjust {
@@ -220,6 +221,45 @@ Result<Image> equalize(ImageView image) {
         }
         for (auto& p : output.pixels) if (p.a != 0) {
             p.r=table[bin(p.r)]; p.g=table[bin(p.g)]; p.b=table[bin(p.b)];
+        }
+        return output;
+    });
+}
+Result<Image> equalizeSelection(ImageView image, MaskView selection) {
+    const auto valid = detail::validate(image);
+    if (!valid) return std::unexpected(valid.error());
+    const auto maskValid = detail::validateMask(selection);
+    if (!maskValid) return std::unexpected(maskValid.error());
+    if (image.width != selection.width || image.height != selection.height)
+        return std::unexpected(Error{ErrorCode::SizeMismatch, "Selection and image dimensions must match"});
+    return detail::allocated([&] {
+        std::array<double,256> histogram{};
+        const auto bin=[](float value) { return static_cast<std::size_t>(std::lround(double(value)*255)); };
+        for (std::size_t i=0; i<image.pixels.size(); ++i) {
+            const auto& pixel=image.pixels[i];
+            const double weight=selection.coverage[i];
+            if (pixel.a==0 || weight==0) continue;
+            histogram[bin(pixel.r)]+=weight;
+            histogram[bin(pixel.g)]+=weight;
+            histogram[bin(pixel.b)]+=weight;
+        }
+        auto output=detail::copy(image);
+        const auto first=std::find_if(histogram.begin(),histogram.end(),[](double count) { return count!=0; });
+        if (first==histogram.end()) return output;
+        double total=0;
+        for (const double count:histogram) total+=count;
+        const double firstCount=*first;
+        if (total==firstCount) return output;
+        std::array<float,256> table{};
+        double cumulative=0;
+        for (std::size_t i=0; i<table.size(); ++i) {
+            cumulative+=histogram[i];
+            table[i]=static_cast<float>(detail::clamp((cumulative-firstCount)/(total-firstCount)));
+        }
+        for (auto& pixel:output.pixels) if (pixel.a!=0) {
+            pixel.r=table[bin(pixel.r)];
+            pixel.g=table[bin(pixel.g)];
+            pixel.b=table[bin(pixel.b)];
         }
         return output;
     });

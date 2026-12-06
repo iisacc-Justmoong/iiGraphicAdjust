@@ -10,15 +10,15 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "8e11587cbe3fdb96c18d1f6183a7d1f87c3e1ee6afa33a83c0f3d7a31b2a20cb",
-    "bytes": 3848,
-    "line_count": 43,
+    "sha256": "8e7e5df0fb5556c6b7286bfda10b9cbee4b28d02750e1dfac269da148b8bd122",
+    "bytes": 4064,
+    "line_count": 47,
     "encoding": "utf-8",
     "language": "en"
   },
   "document": {
     "title": "iiGraphicAdjust Documentation",
-    "role": "overview",
+    "role": "index",
     "authority": "markdown_source"
   },
   "blocks": [
@@ -77,10 +77,10 @@
     },
     {
       "id": "b000008",
+      "kind": "list",
       "start_line": 8,
       "end_line": 42,
       "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`docs/API.md`](API.md); Agent JSON: [JSON](API.agent.json)\n- Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)\n- Document: [`docs/BuildLayout.md`](BuildLayout.md); Agent JSON: [JSON](BuildLayout.agent.json)\n- Document: [`docs/CameraRawFilter.md`](CameraRawFilter.md); Agent JSON: [JSON](CameraRawFilter.agent.json)\n- Document: [`docs/Color.md`](Color.md); Agent JSON: [JSON](Color.agent.json)\n- Document: [`docs/CoreFilters.md`](CoreFilters.md); Agent JSON: [JSON](CoreFilters.agent.json)\n- Document: [`docs/DiagnosticFilters.md`](DiagnosticFilters.md); Agent JSON: [JSON](DiagnosticFilters.agent.json)\n- Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)\n- Document: [`docs/Filters.md`](Filters.md); Agent JSON: [JSON](Filters.agent.json)\n- Document: [`docs/GalleryFilters.md`](GalleryFilters.md); Agent JSON: [JSON](GalleryFilters.agent.json)\n- Document: [`docs/LensFilter.md`](LensFilter.md); Agent JSON: [JSON](LensFilter.agent.json)\n- Document: [`docs/LightcraftFilters.md`](LightcraftFilters.md); Agent JSON: [JSON](LightcraftFilters.agent.json)\n- Document: [`docs/Lightroom.md`](Lightroom.md); Agent JSON: [JSON](Lightroom.agent.json)\n- Document: [`docs/LocalCorrections.md`](LocalCorrections.md); Agent JSON: [JSON](LocalCorrections.agent.json)\n- Document: [`docs/LocalCorrectionsVerification.md`](LocalCorrectionsVerification.md); Agent JSON: [JSON](LocalCorrectionsVerification.agent.json)\n- Document: [`docs/Mapping.md`](Mapping.md); Agent JSON: [JSON](Mapping.agent.json)\n- Document: [`docs/MeshFilters.md`](MeshFilters.md); Agent JSON: [JSON](MeshFilters.agent.json)\n- Document: [`docs/OperationObjects.md`](OperationObjects.md); Agent JSON: [JSON](OperationObjects.agent.json)\n- Document: [`docs/OperationObjectsVerification.md`](OperationObjectsVerification.md); Agent JSON: [JSON](OperationObjectsVerification.agent.json)\n- Document: [`docs/PERFORMANCE.md`](PERFORMANCE.md); Agent JSON: [JSON](PERFORMANCE.agent.json)\n- Document: [`docs/PhotoOperations.md`](PhotoOperations.md); Agent JSON: [JSON](PhotoOperations.agent.json)\n- Document: [`docs/PhotoProcessingVerification.md`](PhotoProcessingVerification.md); Agent JSON: [JSON](PhotoProcessingVerification.agent.json)\n- Document: [`docs/PixelFilters.md`](PixelFilters.md); Agent JSON: [JSON](PixelFilters.agent.json)\n- Document: [`docs/RawProcessing.md`](RawProcessing.md); Agent JSON: [JSON](RawProcessing.agent.json)\n- Document: [`docs/References.md`](References.md); Agent JSON: [JSON](References.agent.json)\n- Document: [`docs/RenderFilters.md`](RenderFilters.md); Agent JSON: [JSON](RenderFilters.agent.json)\n- Document: [`docs/RetouchFilters.md`](RetouchFilters.md); Agent JSON: [JSON](RetouchFilters.agent.json)\n- Document: [`docs/SampleFilters.md`](SampleFilters.md); Agent JSON: [JSON](SampleFilters.agent.json)\n- Document: [`docs/SourceLayout.md`](SourceLayout.md); Agent JSON: [JSON](SourceLayout.agent.json)\n- Document: [`docs/Tone.md`](Tone.md); Agent JSON: [JSON](Tone.agent.json)\n- Document: [`docs/Verification.md`](Verification.md); Agent JSON: [JSON](Verification.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
-      "kind": "list",
       "items": [
         {
           "marker": "-",
@@ -265,6 +265,34 @@
       "start_line": 43,
       "end_line": 43,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 44,
+      "end_line": 44,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "paragraph",
+      "start_line": 45,
+      "end_line": 45,
+      "raw": "Layer Defringe contract: [human document](LayerDefringe.md), [agent JSON](LayerDefringe.agent.json).\n"
+    },
+    {
+      "id": "b000012",
+      "kind": "blank",
+      "start_line": 46,
+      "end_line": 46,
+      "raw": "\n"
+    },
+    {
+      "id": "b000013",
+      "kind": "paragraph",
+      "start_line": 47,
+      "end_line": 47,
+      "raw": "Equalize selection contract: [human document](EqualizeSelection.md), [agent JSON](EqualizeSelection.agent.json).\n"
     }
   ],
   "outline": [
@@ -778,13 +806,41 @@
         "target": "documentation-structure.agent.json",
         "kind": "relative",
         "line": 42
+      },
+      {
+        "block_id": "b000011",
+        "label": "human document",
+        "target": "LayerDefringe.md",
+        "kind": "relative",
+        "line": 45
+      },
+      {
+        "block_id": "b000011",
+        "label": "agent JSON",
+        "target": "LayerDefringe.agent.json",
+        "kind": "relative",
+        "line": 45
+      },
+      {
+        "block_id": "b000013",
+        "label": "human document",
+        "target": "EqualizeSelection.md",
+        "kind": "relative",
+        "line": 47
+      },
+      {
+        "block_id": "b000013",
+        "label": "agent JSON",
+        "target": "EqualizeSelection.agent.json",
+        "kind": "relative",
+        "line": 47
       }
     ],
     "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",
-    "version": "1.0.0",
+    "version": "compat-fallback-1",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

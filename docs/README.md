@@ -41,3 +41,7 @@ Markdown is the maintained human source. Agent JSON is a structured, source-trac
 - Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)
 - Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)
 <!-- workspace-docs:document-map:end -->
+
+Layer Defringe contract: [human document](LayerDefringe.md), [agent JSON](LayerDefringe.agent.json).
+
+Equalize selection contract: [human document](EqualizeSelection.md), [agent JSON](EqualizeSelection.agent.json).

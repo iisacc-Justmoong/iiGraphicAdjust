@@ -1,5 +1,6 @@
 #pragma once
 #include <iiGraphicAdjust/Image.h>
+#include <iiGraphicAdjust/Masks.h>
 
 namespace iiGraphicAdjust {
 
@@ -54,6 +55,12 @@ struct AutoToneOptions final {
 [[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> threshold(ImageView image, double level = .5);
 // Equalize applies a common 256-bin pooled RGB CDF to the three channels.
 [[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> equalize(ImageView image);
+// Compute the pooled RGB CDF from visible pixels weighted by the supplied
+// selection, then apply it to the entire image. Both views are borrowed only
+// for this synchronous call; the result owns its pixels. Empty or one-bin
+// samples return an exact copy. Invalid values and dimensions return errors;
+// no global state, threads, file access, or UI are used.
+[[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> equalizeSelection(ImageView image, MaskView selection);
 [[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> autoLevels(
     ImageView image, const AutoToneOptions& options = {});
 [[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> autoContrast(

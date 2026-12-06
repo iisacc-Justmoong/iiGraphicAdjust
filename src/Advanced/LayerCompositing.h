@@ -52,5 +52,20 @@ struct ColorDecontaminationPass final {
     execute(ImageView observed, ImageView background, MaskView subjectCoverage) const;
 };
 
+// Replaces colors in a bounded alpha-edge band with the nearest sufficiently
+// interior color in the same eight-connected visible component. Inputs are
+// borrowed only during execute; returned pixels are independent. The owner
+// supplies a 0..255 pixel width and a nonzero maximum input-pixel budget.
+// Alpha, fully transparent hidden RGB and components without an interior
+// donor are preserved. Equal-distance donors resolve in row-major order.
+// Invalid data and allocation failure return an error without side effects.
+// No shared mutable state is retained; concurrent calls on separate inputs
+// are safe when the caller preserves their lifetime and read access.
+struct DefringePass final {
+    std::size_t width = 0;
+    std::size_t maximum_pixels = 0;
+    [[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> execute(ImageView image) const;
+};
+
 } // namespace objects
 } // namespace iiGraphicAdjust

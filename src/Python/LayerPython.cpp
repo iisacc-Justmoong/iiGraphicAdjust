@@ -1,4 +1,5 @@
 #include "AdvancedPython.h"
+#include <iiGraphicAdjust/objects/ToneObjects.h>
 
 namespace iiGraphicAdjust::python {
 namespace {
@@ -45,6 +46,17 @@ void bindLayers(py::module_& module) {
         .def(py::init<>()).def_readwrite("amount",&SubjectEdgeMatteRefiner::amount)
         .def("execute",[](const SubjectEdgeMatteRefiner& self,const Image& image,const Mask& mask) {
             return checked(self.execute(image.view(),mask.view()));
+        });
+    py::class_<DefringePass>(module,"DefringePass")
+        .def(py::init<>()).def_readwrite("width",&DefringePass::width)
+        .def_readwrite("maximum_pixels",&DefringePass::maximum_pixels)
+        .def("execute",[](const DefringePass& self,const Image& image) {
+            return checked(self.execute(image.view()));
+        });
+    py::class_<EqualizeSelectionPass>(module,"EqualizeSelectionPass")
+        .def(py::init<>())
+        .def("execute",[](const EqualizeSelectionPass& self,const Image& image,const Mask& selection) {
+            return checked(self.execute(image.view(),selection.view()));
         });
     py::class_<ColorDecontaminationPass>(module,"ColorDecontaminationPass")
         .def(py::init<>()).def_readwrite("amount",&ColorDecontaminationPass::amount)

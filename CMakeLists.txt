@@ -225,6 +225,12 @@ install(DIRECTORY third_party/ DESTINATION ${CMAKE_INSTALL_DATADIR}/iiGraphicAdj
 
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_executable(iiGraphicAdjustDefringeTests tests/layer_defringe.cpp)
+    target_link_libraries(iiGraphicAdjustDefringeTests PRIVATE iiGraphicAdjust::iiGraphicAdjust)
+    add_test(NAME iiGraphicAdjust.layer_defringe COMMAND iiGraphicAdjustDefringeTests)
+    add_executable(iiGraphicAdjustEqualizeSelectionTests tests/equalize_selection.cpp)
+    target_link_libraries(iiGraphicAdjustEqualizeSelectionTests PRIVATE iiGraphicAdjust::iiGraphicAdjust)
+    add_test(NAME iiGraphicAdjust.equalize_selection COMMAND iiGraphicAdjustEqualizeSelectionTests)
     set(_adjust_python_installed_check)
     if(IIGRAPHICADJUST_BUILD_PYTHON)
         list(APPEND _adjust_python_installed_check --python "${Python3_EXECUTABLE}"
@@ -239,6 +245,9 @@ if(BUILD_TESTING)
     add_test(NAME iiGraphicAdjust.advanced.documentation
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/sync_editing_docs.py" --check)
     if(IIGRAPHICADJUST_BUILD_PYTHON)
+        add_test(NAME iiGraphicAdjust.equalize_selection_python
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/equalize_selection_python.py"
+                "$<TARGET_FILE_DIR:_iigraphicadjust>" "${CMAKE_CURRENT_SOURCE_DIR}/src/Python")
         add_test(NAME iiGraphicAdjust.advanced.python
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/advanced_python.py"
                 "$<TARGET_FILE_DIR:_iigraphicadjust>" "${CMAKE_CURRENT_SOURCE_DIR}/src/Python")

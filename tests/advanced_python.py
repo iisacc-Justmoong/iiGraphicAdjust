@@ -19,6 +19,27 @@ def image(colors):
 
 
 class AdvancedPythonTests(unittest.TestCase):
+    def test_layer_defringe(self):
+        pixels = [g.Rgba(.2, .3, .4, 0) for _ in range(9 * 9)]
+        for y in range(1, 8):
+            for x in range(1, 8):
+                pixels[y * 9 + x] = g.Rgba(1, 0, 0, .5 if x == 1 else 1)
+        for y in range(3, 6):
+            for x in range(3, 6):
+                pixels[y * 9 + x] = g.Rgba(0, 1, 0, 1)
+        source = g.Image(9, 9, pixels)
+        operation = g.DefringePass()
+        operation.width = 2
+        operation.maximum_pixels = 81
+        result = operation.execute(source)
+        edge = result.pixels[4 * 9 + 1]
+        self.assertEqual((edge.r, edge.g, edge.b, edge.a), (0, 1, 0, .5))
+        self.assertEqual(source.pixels[4 * 9 + 1].r, 1)
+        self.assertEqual(result.pixels[0].a, 0)
+        operation.maximum_pixels = 80
+        with self.assertRaises(ValueError):
+            operation.execute(source)
+
     def test_content_and_layers(self):
         source = image([(1, 0, 0), (0, 1, 0), (0, 0, 1)])
         protect = g.Mask(3, 1, [0, 1, 0])

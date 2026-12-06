@@ -1,6 +1,8 @@
 #include <iiGraphicAdjust/LayerCompositing.h>
 #include "Internal.h"
 #include <climits>
+#include <cstdint>
+#include <limits>
 
 namespace iiGraphicAdjust::objects {
 namespace {
@@ -98,6 +100,67 @@ Result<Image> SkyReplacementCompositor::execute(ImageView foreground,ImageView s
 
 Result<Mask> SubjectEdgeMatteRefiner::execute(ImageView image,MaskView mask) const {
     return refineMask(image,mask,amount);
+}
+
+Result<Image> DefringePass::execute(ImageView image) const {
+    if (width>255 || !maximum_pixels || image.pixels.size()>maximum_pixels)
+        return std::unexpected(Error{ErrorCode::InvalidParameter,"Invalid defringe width or pixel budget"});
+    if (auto valid=detail::validate(image);!valid) return std::unexpected(valid.error());
+    return detail::allocated([&] {
+        auto result=detail::copy(image);
+        if (!width) return result;
+        const auto count=image.pixels.size();
+        // Zero means either transparent or farther inside than the requested
+        // band. Only visible pixels are considered by subsequent passes.
+        std::vector<std::uint16_t> depth(count,0);
+        std::vector<std::size_t> queue;queue.reserve(count);
+        auto neighbors=[&](std::size_t index,auto&& visit) {
+            const auto x=index%image.width,y=index/image.width;
+            for (int dy=-1;dy<=1;++dy) for (int dx=-1;dx<=1;++dx) {
+                if ((!dx && !dy) || (dx<0 && !x) || (dy<0 && !y) ||
+                    (dx>0 && x+1>=image.width) || (dy>0 && y+1>=image.height)) continue;
+                const auto nx=dx<0 ? x-1 : dx>0 ? x+1 : x;
+                const auto ny=dy<0 ? y-1 : dy>0 ? y+1 : y;
+                visit(ny*image.width+nx);
+            }
+        };
+        for (std::size_t i=0;i<count;++i) {
+            if (image.pixels[i].a==0) continue;
+            const auto x=i%image.width,y=i/image.width;
+            bool boundary=!x || !y || x+1==image.width || y+1==image.height;
+            if (!boundary) neighbors(i,[&](std::size_t next) {boundary|=image.pixels[next].a==0;});
+            if (boundary) {depth[i]=1;queue.push_back(i);}
+        }
+        for (std::size_t cursor=0;cursor<queue.size();++cursor) {
+            const auto current=queue[cursor];
+            if (depth[current]>=width) continue;
+            neighbors(current,[&](std::size_t next) {
+                if (image.pixels[next].a>0 && !depth[next]) {
+                    depth[next]=static_cast<std::uint16_t>(depth[current]+1);queue.push_back(next);
+                }
+            });
+        }
+        // A row-major multi-source breadth-first traversal provides stable
+        // nearest-donor tie breaking without crossing transparent components.
+        constexpr auto none=std::numeric_limits<std::size_t>::max();
+        std::vector<std::size_t> donor(count,none);queue.clear();
+        for (std::size_t i=0;i<count;++i)
+            if (image.pixels[i].a>0 && !depth[i]) {donor[i]=i;queue.push_back(i);}
+        for (std::size_t cursor=0;cursor<queue.size();++cursor) {
+            const auto current=queue[cursor];
+            neighbors(current,[&](std::size_t next) {
+                if (image.pixels[next].a>0 && depth[next] && donor[next]==none) {
+                    donor[next]=donor[current];queue.push_back(next);
+                }
+            });
+        }
+        for (std::size_t i=0;i<count;++i) {
+            if (!depth[i] || donor[i]==none) continue;
+            const auto source=image.pixels[donor[i]];
+            result.pixels[i].r=source.r;result.pixels[i].g=source.g;result.pixels[i].b=source.b;
+        }
+        return result;
+    });
 }
 
 Result<Image> ColorDecontaminationPass::execute(ImageView observed,ImageView background,MaskView mask) const {

@@ -1,0 +1,135 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:293724b130097c07e2381cfba2827f4c4b8949c70f6f2afee4b74cdaa5f5bd99",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiGraphicAdjust",
+    "name": "iiGraphicAdjust",
+    "root": "SDK/iiGraphicAdjust",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/EqualizeSelection.md",
+    "sha256": "74d57172a7f03192af446faf2d976251b4db20369337745ba200dbeace2e4b8b",
+    "bytes": 2009,
+    "line_count": 11,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "선택 영역 기준 Equalize 연산 계약",
+    "role": "guide",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# 선택 영역 기준 Equalize 연산 계약\n",
+      "level": 1,
+      "title": "선택 영역 기준 Equalize 연산 계약"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "상태: iiGraphicAdjust C++와 Python API에 구현했다. [Photoshop Equalize](https://helpx.adobe.com/photoshop/desktop/adjust-color/color-corrections/equalize-brightness-values-in-an-image.html)는 선택 영역의 색상 분포를 기준으로 선택한 영역 또는 이미지 전체를 보정한다. Adobe의 실제 히스토그램 계산식은 공개되지 않았으며 비트 단위 일치를 주장하지 않는다.\n"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "iiGraphicAdjust는 소유자가 제공한 정규화된 직선 알파 영상과 같은 크기의 선택 커버리지 마스크를 빌려 읽는다. 알파가 0인 픽셀을 샘플에서 제외하고 나머지 RGB의 256단계 공통 히스토그램에 해당 커버리지를 가중치로 누적한다. 첫 점유 구간을 뺀 누적분포를 전체 영상에 적용한 독립 결과를 반환한다. 불투명도와 알파가 0인 숨은 RGB는 보존한다. 샘플이 없거나 하나의 구간뿐이면 원본을 복사한다. 전체 샘플 마스크는 기존 equalize와 결과가 같아야 한다.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n"
+    },
+    {
+      "id": "b000007",
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "선택 영역에만 적용할지 전체 영상에 적용할지는 호출자의 책임이다. 잘못된 영상·마스크, 차원 차이 또는 비유한·범위 밖 커버리지는 명시적 오류로 반환한다. 파일, 전역 상태, 스레드나 UI에 접근하지 않으며 입력의 소유권·수명·동시성은 호출자가 관리한다. C++와 Python이 같은 연산 객체를 노출한다.\n"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "자동 검사는 전체·부분 커버리지, 전체 영상 대상의 변환, 빈 선택과 단일 분포, 알파와 숨은 색, 오류, 기존 equalize와의 일치 및 Python 계약을 확인한다.\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "paragraph",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "검증: macOS arm64 iiSDKBuilder 전체 빌드와 219개 헤드리스 자동 검사가 통과했다. 여기에는 스테이징 설치 패키지와 소비자 검사도 포함된다. Windows x64와 Linux x86-64는 라이브러리와 검사 실행 파일을 교차 빌드했으며 대상 플랫폼에서 실행하지 않았다.\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "선택 영역 기준 Equalize 연산 계약",
+      "anchor": "선택-영역-기준-equalize-연산-계약",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "Photoshop Equalize",
+        "target": "https://helpx.adobe.com/photoshop/desktop/adjust-color/color-corrections/equalize-brightness-values-in-an-image.html",
+        "kind": "external",
+        "line": 3
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "workspace-docs",
+    "version": "compat-fallback-1",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

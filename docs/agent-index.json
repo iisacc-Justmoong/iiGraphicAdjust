@@ -196,8 +196,8 @@
       "document_id": "urn:iisacc:document:1285fde61fbe7dae994eb1ec3fa6834b225034ca5cce54092e95ed37588be789",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "8e11587cbe3fdb96c18d1f6183a7d1f87c3e1ee6afa33a83c0f3d7a31b2a20cb",
-      "role": "overview"
+      "source_sha256": "8e7e5df0fb5556c6b7286bfda10b9cbee4b28d02750e1dfac269da148b8bd122",
+      "role": "index"
     },
     {
       "document_id": "urn:iisacc:document:766728a25ebb7733f81962fe36bc54497e5bc111e7f801ce77f21075375512a6",
@@ -267,6 +267,20 @@
       "source": "docs/documentation-structure.md",
       "agent_json": "docs/documentation-structure.agent.json",
       "source_sha256": "68be6bf031d5ae93ac36c4b45fd6ec1932f9645653976065d6393851401f4d0e",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:024dc9dca77ea291c7e964d24c154fa6143981be9bcf5c506906312c864baca8",
+      "source": "docs/LayerDefringe.md",
+      "agent_json": "docs/LayerDefringe.agent.json",
+      "source_sha256": "aa269249c30d8d0dd3bb0744df82e10a7981ba24a31f01ece0858e9a2fdd096a",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:293724b130097c07e2381cfba2827f4c4b8949c70f6f2afee4b74cdaa5f5bd99",
+      "source": "docs/EqualizeSelection.md",
+      "agent_json": "docs/EqualizeSelection.agent.json",
+      "source_sha256": "74d57172a7f03192af446faf2d976251b4db20369337745ba200dbeace2e4b8b",
       "role": "guide"
     }
   ],
