@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/BuildLayout.md",
-    "sha256": "a2bcdd18f0b465755631b55a7309ba432607a659cfb7dd162b438b7b359aada7",
-    "bytes": 1114,
-    "line_count": 18,
+    "sha256": "2466db27a03e910c85a077cb38601752fc70a112ded773a876e94aa2f825fd91",
+    "bytes": 1684,
+    "line_count": 30,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -58,6 +58,78 @@
       "start_line": 9,
       "end_line": 18,
       "raw": "License and installed-consumer checks use unique `resources/.t` workspaces.\nThe checks redirect CMake's installation manifest rather than overwriting the\nproject's manifest and reject unsafe absolute or escaping install paths. The\nconsumer compiles in a temporary `build/.graphic-consumer-*` directory; normal\ncompletion and test failure remove both owned locations. A forced termination\ncan leave its workspace for review. `iiGraphicAdjust.objects.installed_build`\nchecks the installed consumer's compilation without running it; the original\n`iiGraphicAdjust.objects.installed_package` also executes its tests when\nexplicitly selected. Prior user-authored probes and potentially\nprivate data are retained under `resources/.recovery/graphic-history-20261031`.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 20,
+      "end_line": 23,
+      "raw": "iiSDKBuilder가 `build/` 아래의 키트별 하위 디렉터리에서 구성한 경우에도\n동일한 설치 검사를 사용한다. 확인된 빌드 경로는 프로젝트 `build/` 안에 있어야\n하며 빌드 루트와 대상 디렉터리가 심볼릭 링크이거나 경로가 밖으로 벗어나면\n검사를 거부한다.\n",
+      "id": "b000007"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 24,
+      "end_line": 24,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "---\n",
+      "id": "b000009"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 26,
+      "end_line": 26,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 23:32 KST · 키트별 빌드 경로의 설치 검사 계약 추가\n",
+      "id": "b000010"
+    },
+    {
+      "id": "b000011",
+      "kind": "blank",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000012"
+    },
+    {
+      "id": "b000013",
+      "kind": "blank",
+      "start_line": 29,
+      "end_line": 29,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 30,
+      "end_line": 30,
+      "raw": "- 변경: Codex | 2026-12-09T23:32:00+09:00 | 키트별 빌드 경로의 설치 검사 계약 추가.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T23:32:00+09:00 | 키트별 빌드 경로의 설치 검사 계약 추가.",
+          "checked": null
+        }
+      ],
+      "id": "b000014"
     }
   ],
   "outline": [
@@ -68,6 +140,14 @@
       "title": "Build and test resources",
       "anchor": "build-and-test-resources",
       "start_line": 1
+    },
+    {
+      "block_id": "b000012",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 28
     }
   ],
   "indexes": {
@@ -77,7 +157,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

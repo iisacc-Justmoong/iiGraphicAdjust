@@ -74,6 +74,14 @@ struct Equalize final {
     }
 };
 
+// Stateless, synchronous selection-sampled equalization. Callers own the
+// borrowed image and mask for the call and serialize access to those inputs.
+struct EqualizeSelectionPass final {
+    [[nodiscard]] Result<Image> execute(ImageView image, MaskView selection) const {
+        return iiGraphicAdjust::equalizeSelection(image,selection);
+    }
+};
+
 struct AutoLevels final {
     inline static constexpr OperationInfo info{"tone.autoLevels", "AutoLevels", "tone"};
     AutoToneOptions options;
