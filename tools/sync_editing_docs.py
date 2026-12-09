@@ -14,8 +14,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = {"id": "urn:iisacc:project:SDK%2FiiGraphicAdjust", "name": "iiGraphicAdjust",
            "root": "SDK/iiGraphicAdjust", "kind": "sdk"}
-DOCUMENTS = (("AGENT.md", "docs/Entrypoints/AGENT.agent.json", "instructions", "ko"),
-             ("README.md", "docs/Entrypoints/README.agent.json", "overview", "en"),
+DOCUMENTS = (("AGENT.md", "docs/entrypoints/AGENT.agent.json", "instructions", "ko"),
+             ("README.md", "docs/entrypoints/README.agent.json", "overview", "en"),
              ("docs/AdvancedEditing.md", "docs/AdvancedEditing.agent.json", "guide", "ko"))
 LIST = re.compile(r"^\s*([-*+]|\d+[.)])\s+(.*)")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")

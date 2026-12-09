@@ -3,6 +3,14 @@
 처리 라이브러리는 공통 기반으로 iiSDKCore `Contracts`를 사용한다. 파일을 만드는
 예제는 독립 소비자 프로젝트로 구성하고 iiFileProvider를 앱에서 직접 연결한다.
 
+## 라이선스
+
+이 저장소의 iiSDK 모듈은 Apache License 2.0이다. 자사 소스, 문서, 도구, 테스트가 포함된다. 저작권 표시는 `Copyright (c) 2026 iisacc`이고 고지는 루트 `NOTICE`에 있다. 사람용 한국어 설명은 [docs/License.md](docs/License.md)이다.
+
+제품의 라이선스는 각 제품의 배포 조건을 따른다.
+
+제3자와 벤더 코드는 원래 라이선스를 유지한다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.
+
 <!-- workspace-docs:agent:start -->
 ## 문서 구조와 에이전트 탐색
 
@@ -20,3 +28,10 @@ Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 �
 python3 ../../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace ../.. sync --project SDK/iiGraphicAdjust
 ```
 <!-- workspace-docs:agent:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 23:28 KST · 모듈 라이선스 범위와 문서 연결 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T23:28:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.

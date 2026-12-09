@@ -5,8 +5,8 @@
 
 Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.
 
-- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)
-- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)
+- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)
+- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)
 - Document: [`docs/API.md`](API.md); Agent JSON: [JSON](API.agent.json)
 - Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)
 - Document: [`docs/BuildLayout.md`](BuildLayout.md); Agent JSON: [JSON](BuildLayout.agent.json)
@@ -18,6 +18,7 @@ Markdown is the maintained human source. Agent JSON is a structured, source-trac
 - Document: [`docs/Filters.md`](Filters.md); Agent JSON: [JSON](Filters.agent.json)
 - Document: [`docs/GalleryFilters.md`](GalleryFilters.md); Agent JSON: [JSON](GalleryFilters.agent.json)
 - Document: [`docs/LensFilter.md`](LensFilter.md); Agent JSON: [JSON](LensFilter.agent.json)
+- Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)
 - Document: [`docs/LightcraftFilters.md`](LightcraftFilters.md); Agent JSON: [JSON](LightcraftFilters.agent.json)
 - Document: [`docs/Lightroom.md`](Lightroom.md); Agent JSON: [JSON](Lightroom.agent.json)
 - Document: [`docs/LocalCorrections.md`](LocalCorrections.md); Agent JSON: [JSON](LocalCorrections.agent.json)
@@ -45,3 +46,10 @@ Markdown is the maintained human source. Agent JSON is a structured, source-trac
 Layer Defringe contract: [human document](LayerDefringe.md), [agent JSON](LayerDefringe.agent.json).
 
 Equalize selection contract: [human document](EqualizeSelection.md), [agent JSON](EqualizeSelection.agent.json).
+
+---
+수정: Codex (GPT-6) · 2026-12-09 23:28 KST · 모듈 라이선스 범위와 문서 연결 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T23:28:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.

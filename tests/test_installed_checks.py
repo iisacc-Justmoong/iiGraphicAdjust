@@ -5,6 +5,27 @@ import installed_checks as checks
 import ii_file_provider as provider
 
 class InstalledChecksPolicy(unittest.TestCase):
+    def test_build_location_accepts_nested_builder_output_and_rejects_escapes(self):
+        owner = Path.cwd() / "build-location-policy"
+        root, nested, outside = owner / "build", owner / "build/kits/host", owner / "outside"
+        provider.mkdir(nested, parents=True, exist_ok=False)
+        provider.mkdir(outside, exist_ok=False)
+        link = root / "external"
+        try:
+            self.assertEqual(checks.project_build(owner, root), root.resolve())
+            self.assertEqual(checks.project_build(owner, nested), nested.resolve())
+            with self.assertRaises(ValueError): checks.project_build(owner, outside)
+            try:
+                link.symlink_to(outside, target_is_directory=True)
+            except OSError:
+                pass
+            else:
+                with self.assertRaises(ValueError): checks.project_build(owner, link)
+                link.unlink()
+        finally:
+            if link.is_symlink(): link.unlink()
+            nested.rmdir(); (root / "kits").rmdir(); root.rmdir(); outside.rmdir(); owner.rmdir()
+
     def test_manifest_redirect_requires_exact_paths(self):
         build, workspace = Path("/project/build"), Path("/project/resources/.t/abcd")
         text = str(build / "install_local_manifest.txt") + "\n" + str(build / "${CMAKE_INSTALL_MANIFEST}")

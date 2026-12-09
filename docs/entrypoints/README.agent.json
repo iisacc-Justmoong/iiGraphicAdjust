@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "259939944712059fdfb523f4fe4fbb9341e94a37b189018f6b4f7e86dbf78aff",
-    "bytes": 16626,
-    "line_count": 212,
+    "sha256": "5361e2bd26b17ca06808f18697712dfb18735f71c2b8965ce233103cbc6a40d1",
+    "bytes": 17061,
+    "line_count": 224,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -936,44 +936,58 @@
       "id": "b000105",
       "kind": "paragraph",
       "start_line": 201,
-      "end_line": 203,
-      "raw": "The original code and documentation in this repository are licensed under the\n[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model\nweights retain their respective licenses.\n"
+      "end_line": 205,
+      "raw": "iiGraphicAdjust is an iiSDK module licensed under the\n[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).\nThe copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this\ndistribution is in [NOTICE](NOTICE). The Korean statement of the same policy\nis [docs/License.md](docs/License.md).\n"
     },
     {
       "id": "b000106",
       "kind": "blank",
-      "start_line": 204,
-      "end_line": 204,
+      "start_line": 206,
+      "end_line": 206,
       "raw": "\n"
     },
     {
       "id": "b000107",
-      "kind": "html",
-      "start_line": 205,
-      "end_line": 205,
-      "raw": "<!-- workspace-docs:readme:start -->\n"
+      "kind": "paragraph",
+      "start_line": 207,
+      "end_line": 208,
+      "raw": "Third-party and vendored code, libraries, fonts, tools, and model weights\nkeep their original licenses.\n"
     },
     {
       "id": "b000108",
+      "kind": "blank",
+      "start_line": 209,
+      "end_line": 209,
+      "raw": "\n"
+    },
+    {
+      "id": "b000109",
+      "kind": "html",
+      "start_line": 210,
+      "end_line": 210,
+      "raw": "<!-- workspace-docs:readme:start -->\n"
+    },
+    {
+      "id": "b000110",
       "kind": "heading",
-      "start_line": 206,
-      "end_line": 206,
+      "start_line": 211,
+      "end_line": 211,
       "raw": "## Documentation entry points\n",
       "level": 2,
       "title": "Documentation entry points"
     },
     {
-      "id": "b000109",
+      "id": "b000111",
       "kind": "blank",
-      "start_line": 207,
-      "end_line": 207,
+      "start_line": 212,
+      "end_line": 212,
       "raw": "\n"
     },
     {
-      "id": "b000110",
+      "id": "b000112",
       "kind": "list",
-      "start_line": 208,
-      "end_line": 211,
+      "start_line": 213,
+      "end_line": 216,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -999,11 +1013,62 @@
       ]
     },
     {
-      "id": "b000111",
+      "id": "b000113",
       "kind": "html",
-      "start_line": 212,
-      "end_line": 212,
+      "start_line": 217,
+      "end_line": 217,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000114",
+      "kind": "blank",
+      "start_line": 218,
+      "end_line": 218,
+      "raw": "\n"
+    },
+    {
+      "id": "b000115",
+      "kind": "paragraph",
+      "start_line": 219,
+      "end_line": 220,
+      "raw": "---\n수정: Codex (GPT-6) · 2026-12-09 23:28 KST · 모듈 라이선스 범위와 문서 연결 정리\n"
+    },
+    {
+      "id": "b000116",
+      "kind": "blank",
+      "start_line": 221,
+      "end_line": 221,
+      "raw": "\n"
+    },
+    {
+      "id": "b000117",
+      "kind": "heading",
+      "start_line": 222,
+      "end_line": 222,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000118",
+      "kind": "blank",
+      "start_line": 223,
+      "end_line": 223,
+      "raw": "\n"
+    },
+    {
+      "id": "b000119",
+      "kind": "list",
+      "start_line": 224,
+      "end_line": 224,
+      "raw": "- 변경: Codex | 2026-12-09T23:28:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T23:28:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.",
+          "checked": null
+        }
+      ]
     }
   ],
   "outline": [
@@ -1064,12 +1129,20 @@
       "start_line": 197
     },
     {
-      "block_id": "b000108",
+      "block_id": "b000110",
       "parent_id": "b000001",
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 206
+      "start_line": 211
+    },
+    {
+      "block_id": "b000117",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 222
     }
   ],
   "indexes": {
@@ -1315,31 +1388,45 @@
       },
       {
         "block_id": "b000105",
-        "label": "Apache License 2.0",
+        "label": "Apache License, Version 2.0",
         "target": "LICENSE",
         "kind": "relative",
         "line": 202
       },
       {
-        "block_id": "b000110",
+        "block_id": "b000105",
+        "label": "NOTICE",
+        "target": "NOTICE",
+        "kind": "relative",
+        "line": 204
+      },
+      {
+        "block_id": "b000105",
+        "label": "docs/License.md",
+        "target": "docs/License.md",
+        "kind": "relative",
+        "line": 205
+      },
+      {
+        "block_id": "b000112",
         "label": "AGENT.md",
         "target": "AGENT.md",
         "kind": "relative",
-        "line": 209
+        "line": 214
       },
       {
-        "block_id": "b000110",
+        "block_id": "b000112",
         "label": "documentation index",
         "target": "docs/README.md",
         "kind": "relative",
-        "line": 210
+        "line": 215
       },
       {
-        "block_id": "b000110",
+        "block_id": "b000112",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 211
+        "line": 216
       }
     ],
     "tables": []

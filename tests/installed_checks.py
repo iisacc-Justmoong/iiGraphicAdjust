@@ -10,11 +10,17 @@ import ii_file_provider as provider
 
 
 def redirect_manifest(content, build, workspace):
+    found = 0
     for name in ("install_local_manifest.txt", "${CMAKE_INSTALL_MANIFEST}"):
         old = build.as_posix() + "/" + name
-        if content.count(old) != 1:
+        count = content.count(old)
+        if count > 1:
             raise ValueError("Cannot safely redirect the installation manifest")
-        content = content.replace(old, workspace.as_posix() + "/" + name)
+        if count == 1:
+            content = content.replace(old, workspace.as_posix() + "/" + name)
+            found += 1
+    if found == 0:
+        raise ValueError("Cannot safely redirect the installation manifest")
     return content
 
 
@@ -24,6 +30,18 @@ def reserve_build(build, token):
     path = build / (".graphic-consumer-" + token)
     provider.mkdir(path, exist_ok=False)
     return path
+
+
+def project_build(source, raw_build):
+    """Accept only a real build directory inside the project's build root."""
+    root = source / "build"
+    if root.is_symlink() or raw_build.is_symlink():
+        raise ValueError("Build roots must be direct directories")
+    root = root.resolve(strict=True)
+    build = raw_build.resolve(strict=True)
+    if not build.is_relative_to(root):
+        raise ValueError("Build must stay within the project's build directory")
+    return build
 
 
 def main():
@@ -43,8 +61,9 @@ def main():
     state = source / "resources/.t"
     if raw_build.is_symlink() or raw_workspace.is_symlink() or state.is_symlink():
         raise ValueError("Build and resource workspaces must be direct directories")
-    build, workspace, state = (p.resolve(strict=True) for p in (raw_build, raw_workspace, state))
-    if build != (source / "build").resolve() or workspace.parent != state:
+    build = project_build(source, raw_build)
+    workspace, state = (p.resolve(strict=True) for p in (raw_workspace, state))
+    if workspace.parent != state:
         raise ValueError("Package test must use this project's build and resource workspace")
     cache = (build / "CMakeCache.txt").read_text()
     for name in ("BINDIR", "DATADIR", "DATAROOTDIR", "INCLUDEDIR", "LIBDIR"):
@@ -62,13 +81,30 @@ def main():
     before = manifest.read_bytes() if manifest.is_file() else None
     subprocess.run([args.cmake, "-DCMAKE_INSTALL_LOCAL_ONLY=ON", "-DCMAKE_INSTALL_PREFIX=" + str(prefix),
                     "-DCMAKE_INSTALL_CONFIG_NAME=" + args.config, "-P", str(private_script)], env=env, check=True)
-    licenses = (("LICENSE", "LICENSE"), ("third_party/photocraft/LICENSE-MIT", "photocraft/LICENSE-MIT"),
+    license_text = (source / "LICENSE").read_text(encoding="utf-8")
+    if "Apache License" not in license_text or "Version 2.0, January 2004" not in license_text:
+        raise RuntimeError("LICENSE is not the Apache License, Version 2.0")
+    notice_text = (source / "NOTICE").read_text(encoding="utf-8")
+    if "Copyright (c) 2026 iisacc" not in notice_text:
+        raise RuntimeError("NOTICE is missing Copyright (c) 2026 iisacc")
+    licenses = (("LICENSE", "LICENSE"), ("NOTICE", "NOTICE"),
+                ("third_party/photocraft/LICENSE-MIT", "photocraft/LICENSE-MIT"),
                 ("third_party/lightcraft/LICENSE-MIT", "lightcraft/LICENSE-MIT"),
                 ("third_party/pybind11/LICENSE", "pybind11/LICENSE"))
+    for document in ("README.md", "AGENT.md", "docs/License.md", "NOTICE"):
+        if "GNU Affero General Public License" in (source / document).read_text(encoding="utf-8"):
+            raise RuntimeError("Module documentation must not assign a blanket product license")
     for original, installed in licenses:
         actual = prefix / "share/licenses/iiGraphicAdjust" / installed
         if not actual.is_file() or hashlib.sha256(actual.read_bytes()).digest() != hashlib.sha256((source / original).read_bytes()).digest():
             raise RuntimeError("Installed license missing or different: " + installed)
+    libdir = "lib"
+    lib_match = re.search(r"^CMAKE_INSTALL_LIBDIR:[^=]*=(.*)$", cache, re.M)
+    if lib_match and lib_match[1]:
+        libdir = lib_match[1]
+    package_config = prefix / libdir / "cmake/iiGraphicAdjust/iiGraphicAdjustConfig.cmake"
+    if 'set(iiGraphicAdjust_SPDX_LICENSE "Apache-2.0")' not in package_config.read_text(encoding="utf-8"):
+        raise RuntimeError("Installed package config does not export iiGraphicAdjust_SPDX_LICENSE=Apache-2.0")
     if args.mode in ("consumer-build", "consumer"):
         for name in ("include/iiGraphicAdjust/Objects.h", "include/iiGraphicAdjust/Operation.h",
                      "include/iiGraphicAdjust/ContentAware.h", "include/iiGraphicAdjust/LayerCompositing.h",

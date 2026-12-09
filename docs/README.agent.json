@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "8e7e5df0fb5556c6b7286bfda10b9cbee4b28d02750e1dfac269da148b8bd122",
-    "bytes": 4064,
-    "line_count": 47,
+    "sha256": "ea067a51fbafc699d699b955af3e10f07d4c9bc7b25ace700ec7753d823a544e",
+    "bytes": 4378,
+    "line_count": 55,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -76,20 +76,19 @@
       "raw": "\n"
     },
     {
-      "id": "b000008",
       "kind": "list",
       "start_line": 8,
-      "end_line": 42,
-      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`docs/API.md`](API.md); Agent JSON: [JSON](API.agent.json)\n- Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)\n- Document: [`docs/BuildLayout.md`](BuildLayout.md); Agent JSON: [JSON](BuildLayout.agent.json)\n- Document: [`docs/CameraRawFilter.md`](CameraRawFilter.md); Agent JSON: [JSON](CameraRawFilter.agent.json)\n- Document: [`docs/Color.md`](Color.md); Agent JSON: [JSON](Color.agent.json)\n- Document: [`docs/CoreFilters.md`](CoreFilters.md); Agent JSON: [JSON](CoreFilters.agent.json)\n- Document: [`docs/DiagnosticFilters.md`](DiagnosticFilters.md); Agent JSON: [JSON](DiagnosticFilters.agent.json)\n- Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)\n- Document: [`docs/Filters.md`](Filters.md); Agent JSON: [JSON](Filters.agent.json)\n- Document: [`docs/GalleryFilters.md`](GalleryFilters.md); Agent JSON: [JSON](GalleryFilters.agent.json)\n- Document: [`docs/LensFilter.md`](LensFilter.md); Agent JSON: [JSON](LensFilter.agent.json)\n- Document: [`docs/LightcraftFilters.md`](LightcraftFilters.md); Agent JSON: [JSON](LightcraftFilters.agent.json)\n- Document: [`docs/Lightroom.md`](Lightroom.md); Agent JSON: [JSON](Lightroom.agent.json)\n- Document: [`docs/LocalCorrections.md`](LocalCorrections.md); Agent JSON: [JSON](LocalCorrections.agent.json)\n- Document: [`docs/LocalCorrectionsVerification.md`](LocalCorrectionsVerification.md); Agent JSON: [JSON](LocalCorrectionsVerification.agent.json)\n- Document: [`docs/Mapping.md`](Mapping.md); Agent JSON: [JSON](Mapping.agent.json)\n- Document: [`docs/MeshFilters.md`](MeshFilters.md); Agent JSON: [JSON](MeshFilters.agent.json)\n- Document: [`docs/OperationObjects.md`](OperationObjects.md); Agent JSON: [JSON](OperationObjects.agent.json)\n- Document: [`docs/OperationObjectsVerification.md`](OperationObjectsVerification.md); Agent JSON: [JSON](OperationObjectsVerification.agent.json)\n- Document: [`docs/PERFORMANCE.md`](PERFORMANCE.md); Agent JSON: [JSON](PERFORMANCE.agent.json)\n- Document: [`docs/PhotoOperations.md`](PhotoOperations.md); Agent JSON: [JSON](PhotoOperations.agent.json)\n- Document: [`docs/PhotoProcessingVerification.md`](PhotoProcessingVerification.md); Agent JSON: [JSON](PhotoProcessingVerification.agent.json)\n- Document: [`docs/PixelFilters.md`](PixelFilters.md); Agent JSON: [JSON](PixelFilters.agent.json)\n- Document: [`docs/RawProcessing.md`](RawProcessing.md); Agent JSON: [JSON](RawProcessing.agent.json)\n- Document: [`docs/References.md`](References.md); Agent JSON: [JSON](References.agent.json)\n- Document: [`docs/RenderFilters.md`](RenderFilters.md); Agent JSON: [JSON](RenderFilters.agent.json)\n- Document: [`docs/RetouchFilters.md`](RetouchFilters.md); Agent JSON: [JSON](RetouchFilters.agent.json)\n- Document: [`docs/SampleFilters.md`](SampleFilters.md); Agent JSON: [JSON](SampleFilters.agent.json)\n- Document: [`docs/SourceLayout.md`](SourceLayout.md); Agent JSON: [JSON](SourceLayout.agent.json)\n- Document: [`docs/Tone.md`](Tone.md); Agent JSON: [JSON](Tone.agent.json)\n- Document: [`docs/Verification.md`](Verification.md); Agent JSON: [JSON](Verification.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
+      "end_line": 43,
+      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)\n- Document: [`docs/API.md`](API.md); Agent JSON: [JSON](API.agent.json)\n- Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)\n- Document: [`docs/BuildLayout.md`](BuildLayout.md); Agent JSON: [JSON](BuildLayout.agent.json)\n- Document: [`docs/CameraRawFilter.md`](CameraRawFilter.md); Agent JSON: [JSON](CameraRawFilter.agent.json)\n- Document: [`docs/Color.md`](Color.md); Agent JSON: [JSON](Color.agent.json)\n- Document: [`docs/CoreFilters.md`](CoreFilters.md); Agent JSON: [JSON](CoreFilters.agent.json)\n- Document: [`docs/DiagnosticFilters.md`](DiagnosticFilters.md); Agent JSON: [JSON](DiagnosticFilters.agent.json)\n- Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)\n- Document: [`docs/Filters.md`](Filters.md); Agent JSON: [JSON](Filters.agent.json)\n- Document: [`docs/GalleryFilters.md`](GalleryFilters.md); Agent JSON: [JSON](GalleryFilters.agent.json)\n- Document: [`docs/LensFilter.md`](LensFilter.md); Agent JSON: [JSON](LensFilter.agent.json)\n- Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)\n- Document: [`docs/LightcraftFilters.md`](LightcraftFilters.md); Agent JSON: [JSON](LightcraftFilters.agent.json)\n- Document: [`docs/Lightroom.md`](Lightroom.md); Agent JSON: [JSON](Lightroom.agent.json)\n- Document: [`docs/LocalCorrections.md`](LocalCorrections.md); Agent JSON: [JSON](LocalCorrections.agent.json)\n- Document: [`docs/LocalCorrectionsVerification.md`](LocalCorrectionsVerification.md); Agent JSON: [JSON](LocalCorrectionsVerification.agent.json)\n- Document: [`docs/Mapping.md`](Mapping.md); Agent JSON: [JSON](Mapping.agent.json)\n- Document: [`docs/MeshFilters.md`](MeshFilters.md); Agent JSON: [JSON](MeshFilters.agent.json)\n- Document: [`docs/OperationObjects.md`](OperationObjects.md); Agent JSON: [JSON](OperationObjects.agent.json)\n- Document: [`docs/OperationObjectsVerification.md`](OperationObjectsVerification.md); Agent JSON: [JSON](OperationObjectsVerification.agent.json)\n- Document: [`docs/PERFORMANCE.md`](PERFORMANCE.md); Agent JSON: [JSON](PERFORMANCE.agent.json)\n- Document: [`docs/PhotoOperations.md`](PhotoOperations.md); Agent JSON: [JSON](PhotoOperations.agent.json)\n- Document: [`docs/PhotoProcessingVerification.md`](PhotoProcessingVerification.md); Agent JSON: [JSON](PhotoProcessingVerification.agent.json)\n- Document: [`docs/PixelFilters.md`](PixelFilters.md); Agent JSON: [JSON](PixelFilters.agent.json)\n- Document: [`docs/RawProcessing.md`](RawProcessing.md); Agent JSON: [JSON](RawProcessing.agent.json)\n- Document: [`docs/References.md`](References.md); Agent JSON: [JSON](References.agent.json)\n- Document: [`docs/RenderFilters.md`](RenderFilters.md); Agent JSON: [JSON](RenderFilters.agent.json)\n- Document: [`docs/RetouchFilters.md`](RetouchFilters.md); Agent JSON: [JSON](RetouchFilters.agent.json)\n- Document: [`docs/SampleFilters.md`](SampleFilters.md); Agent JSON: [JSON](SampleFilters.agent.json)\n- Document: [`docs/SourceLayout.md`](SourceLayout.md); Agent JSON: [JSON](SourceLayout.agent.json)\n- Document: [`docs/Tone.md`](Tone.md); Agent JSON: [JSON](Tone.agent.json)\n- Document: [`docs/Verification.md`](Verification.md); Agent JSON: [JSON](Verification.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
       "items": [
         {
           "marker": "-",
-          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)",
+          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)",
           "checked": null
         },
         {
           "marker": "-",
-          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)",
+          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)",
           "checked": null
         },
         {
@@ -145,6 +144,11 @@
         {
           "marker": "-",
           "text": "Document: [`docs/LensFilter.md`](LensFilter.md); Agent JSON: [JSON](LensFilter.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)",
           "checked": null
         },
         {
@@ -257,42 +261,101 @@
           "text": "Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)",
           "checked": null
         }
-      ]
+      ],
+      "id": "b000008"
     },
     {
       "id": "b000009",
       "kind": "html",
-      "start_line": 43,
-      "end_line": 43,
+      "start_line": 44,
+      "end_line": 44,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 44,
-      "end_line": 44,
+      "start_line": 45,
+      "end_line": 45,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "paragraph",
-      "start_line": 45,
-      "end_line": 45,
+      "start_line": 46,
+      "end_line": 46,
       "raw": "Layer Defringe contract: [human document](LayerDefringe.md), [agent JSON](LayerDefringe.agent.json).\n"
     },
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 46,
-      "end_line": 46,
+      "start_line": 47,
+      "end_line": 47,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "paragraph",
-      "start_line": 47,
-      "end_line": 47,
+      "start_line": 48,
+      "end_line": 48,
       "raw": "Equalize selection contract: [human document](EqualizeSelection.md), [agent JSON](EqualizeSelection.agent.json).\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 49,
+      "end_line": 49,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 50,
+      "end_line": 50,
+      "raw": "---\n",
+      "id": "b000015"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 51,
+      "end_line": 51,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 23:28 KST · 모듈 라이선스 범위와 문서 연결 정리\n",
+      "id": "b000016"
+    },
+    {
+      "id": "b000017",
+      "kind": "blank",
+      "start_line": 52,
+      "end_line": 52,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 53,
+      "end_line": 53,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000018"
+    },
+    {
+      "id": "b000019",
+      "kind": "blank",
+      "start_line": 54,
+      "end_line": 54,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 55,
+      "end_line": 55,
+      "raw": "- 변경: Codex | 2026-12-09T23:28:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T23:28:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.",
+          "checked": null
+        }
+      ],
+      "id": "b000020"
     }
   ],
   "outline": [
@@ -311,6 +374,14 @@
       "title": "Human and agent document map",
       "anchor": "human-and-agent-document-map",
       "start_line": 4
+    },
+    {
+      "block_id": "b000018",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 53
     }
   ],
   "indexes": {
@@ -327,7 +398,7 @@
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "Entrypoints/AGENT.agent.json",
+        "target": "entrypoints/AGENT.agent.json",
         "kind": "relative",
         "line": 8
       },
@@ -341,7 +412,7 @@
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "Entrypoints/README.agent.json",
+        "target": "entrypoints/README.agent.json",
         "kind": "relative",
         "line": 9
       },
@@ -501,346 +572,360 @@
       },
       {
         "block_id": "b000008",
+        "label": "`docs/License.md`",
+        "target": "License.md",
+        "kind": "relative",
+        "line": 21
+      },
+      {
+        "block_id": "b000008",
+        "label": "JSON",
+        "target": "License.agent.json",
+        "kind": "relative",
+        "line": 21
+      },
+      {
+        "block_id": "b000008",
         "label": "`docs/LightcraftFilters.md`",
         "target": "LightcraftFilters.md",
         "kind": "relative",
-        "line": 21
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "LightcraftFilters.agent.json",
         "kind": "relative",
-        "line": 21
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "`docs/Lightroom.md`",
         "target": "Lightroom.md",
         "kind": "relative",
-        "line": 22
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Lightroom.agent.json",
         "kind": "relative",
-        "line": 22
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "`docs/LocalCorrections.md`",
         "target": "LocalCorrections.md",
         "kind": "relative",
-        "line": 23
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "LocalCorrections.agent.json",
         "kind": "relative",
-        "line": 23
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "`docs/LocalCorrectionsVerification.md`",
         "target": "LocalCorrectionsVerification.md",
         "kind": "relative",
-        "line": 24
+        "line": 25
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "LocalCorrectionsVerification.agent.json",
         "kind": "relative",
-        "line": 24
+        "line": 25
       },
       {
         "block_id": "b000008",
         "label": "`docs/Mapping.md`",
         "target": "Mapping.md",
         "kind": "relative",
-        "line": 25
+        "line": 26
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Mapping.agent.json",
         "kind": "relative",
-        "line": 25
+        "line": 26
       },
       {
         "block_id": "b000008",
         "label": "`docs/MeshFilters.md`",
         "target": "MeshFilters.md",
         "kind": "relative",
-        "line": 26
+        "line": 27
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "MeshFilters.agent.json",
         "kind": "relative",
-        "line": 26
+        "line": 27
       },
       {
         "block_id": "b000008",
         "label": "`docs/OperationObjects.md`",
         "target": "OperationObjects.md",
         "kind": "relative",
-        "line": 27
+        "line": 28
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "OperationObjects.agent.json",
         "kind": "relative",
-        "line": 27
+        "line": 28
       },
       {
         "block_id": "b000008",
         "label": "`docs/OperationObjectsVerification.md`",
         "target": "OperationObjectsVerification.md",
         "kind": "relative",
-        "line": 28
+        "line": 29
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "OperationObjectsVerification.agent.json",
         "kind": "relative",
-        "line": 28
+        "line": 29
       },
       {
         "block_id": "b000008",
         "label": "`docs/PERFORMANCE.md`",
         "target": "PERFORMANCE.md",
         "kind": "relative",
-        "line": 29
+        "line": 30
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PERFORMANCE.agent.json",
         "kind": "relative",
-        "line": 29
+        "line": 30
       },
       {
         "block_id": "b000008",
         "label": "`docs/PhotoOperations.md`",
         "target": "PhotoOperations.md",
         "kind": "relative",
-        "line": 30
+        "line": 31
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PhotoOperations.agent.json",
         "kind": "relative",
-        "line": 30
+        "line": 31
       },
       {
         "block_id": "b000008",
         "label": "`docs/PhotoProcessingVerification.md`",
         "target": "PhotoProcessingVerification.md",
         "kind": "relative",
-        "line": 31
+        "line": 32
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PhotoProcessingVerification.agent.json",
         "kind": "relative",
-        "line": 31
+        "line": 32
       },
       {
         "block_id": "b000008",
         "label": "`docs/PixelFilters.md`",
         "target": "PixelFilters.md",
         "kind": "relative",
-        "line": 32
+        "line": 33
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PixelFilters.agent.json",
         "kind": "relative",
-        "line": 32
+        "line": 33
       },
       {
         "block_id": "b000008",
         "label": "`docs/RawProcessing.md`",
         "target": "RawProcessing.md",
         "kind": "relative",
-        "line": 33
+        "line": 34
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "RawProcessing.agent.json",
         "kind": "relative",
-        "line": 33
+        "line": 34
       },
       {
         "block_id": "b000008",
         "label": "`docs/References.md`",
         "target": "References.md",
         "kind": "relative",
-        "line": 34
+        "line": 35
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "References.agent.json",
         "kind": "relative",
-        "line": 34
+        "line": 35
       },
       {
         "block_id": "b000008",
         "label": "`docs/RenderFilters.md`",
         "target": "RenderFilters.md",
         "kind": "relative",
-        "line": 35
+        "line": 36
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "RenderFilters.agent.json",
         "kind": "relative",
-        "line": 35
+        "line": 36
       },
       {
         "block_id": "b000008",
         "label": "`docs/RetouchFilters.md`",
         "target": "RetouchFilters.md",
         "kind": "relative",
-        "line": 36
+        "line": 37
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "RetouchFilters.agent.json",
         "kind": "relative",
-        "line": 36
+        "line": 37
       },
       {
         "block_id": "b000008",
         "label": "`docs/SampleFilters.md`",
         "target": "SampleFilters.md",
         "kind": "relative",
-        "line": 37
+        "line": 38
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "SampleFilters.agent.json",
         "kind": "relative",
-        "line": 37
+        "line": 38
       },
       {
         "block_id": "b000008",
         "label": "`docs/SourceLayout.md`",
         "target": "SourceLayout.md",
         "kind": "relative",
-        "line": 38
+        "line": 39
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "SourceLayout.agent.json",
         "kind": "relative",
-        "line": 38
+        "line": 39
       },
       {
         "block_id": "b000008",
         "label": "`docs/Tone.md`",
         "target": "Tone.md",
         "kind": "relative",
-        "line": 39
+        "line": 40
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Tone.agent.json",
         "kind": "relative",
-        "line": 39
+        "line": 40
       },
       {
         "block_id": "b000008",
         "label": "`docs/Verification.md`",
         "target": "Verification.md",
         "kind": "relative",
-        "line": 40
+        "line": 41
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Verification.agent.json",
         "kind": "relative",
-        "line": 40
+        "line": 41
       },
       {
         "block_id": "b000008",
         "label": "`docs/WindowsBuildAndRun.md`",
         "target": "WindowsBuildAndRun.md",
         "kind": "relative",
-        "line": 41
+        "line": 42
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "WindowsBuildAndRun.agent.json",
         "kind": "relative",
-        "line": 41
+        "line": 42
       },
       {
         "block_id": "b000008",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 42
+        "line": 43
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 42
+        "line": 43
       },
       {
         "block_id": "b000011",
         "label": "human document",
         "target": "LayerDefringe.md",
         "kind": "relative",
-        "line": 45
+        "line": 46
       },
       {
         "block_id": "b000011",
         "label": "agent JSON",
         "target": "LayerDefringe.agent.json",
         "kind": "relative",
-        "line": 45
+        "line": 46
       },
       {
         "block_id": "b000013",
         "label": "human document",
         "target": "EqualizeSelection.md",
         "kind": "relative",
-        "line": 47
+        "line": 48
       },
       {
         "block_id": "b000013",
         "label": "agent JSON",
         "target": "EqualizeSelection.agent.json",
         "kind": "relative",
-        "line": 47
+        "line": 48
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
-    "version": "compat-fallback-1",
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

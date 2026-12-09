@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "docs/MeshFilters.md",
-    "sha256": "bb6007c7d5b093ed97c072c7b4addca7d069b6178d2213aae2dfcc7eca58a2f8",
-    "bytes": 18309,
+    "sha256": "9c4f58449da55b8f843ce6081a1af3b8680cb1dfdff3bb734fcf23cdd0b4956b",
+    "bytes": 18325,
     "line_count": 127,
     "encoding": "utf-8",
     "language": "en"
@@ -773,11 +773,18 @@
       "id": "b000072",
       "kind": "blank",
       "start_line": 110,
-      "end_line": 111,
-      "raw": "\n\n"
+      "end_line": 110,
+      "raw": "\n"
     },
     {
       "id": "b000073",
+      "kind": "blank",
+      "start_line": 111,
+      "end_line": 111,
+      "raw": "\n"
+    },
+    {
+      "id": "b000074",
       "kind": "heading",
       "start_line": 112,
       "end_line": 112,
@@ -786,46 +793,46 @@
       "title": "Perspective crop"
     },
     {
-      "id": "b000074",
+      "id": "b000075",
       "kind": "blank",
       "start_line": 113,
       "end_line": 113,
       "raw": "\n"
     },
     {
-      "id": "b000075",
+      "id": "b000076",
       "kind": "paragraph",
       "start_line": 114,
       "end_line": 118,
       "raw": "`perspectiveCrop` rectifies a strictly convex, in-bounds source quadrilateral to a caller-selected\noutput width and height using the same continuous homography as the mesh tools. Every output pixel\ncenter is mapped back into the input; nearest, bilinear and bicubic sampling use premultiplied alpha\nand repeat the edge pixels at the image boundary. A full-image, same-size crop returns an exact\ncopy, including hidden RGB. The output is detached; input pixels are not changed.\n"
     },
     {
-      "id": "b000076",
+      "id": "b000077",
       "kind": "blank",
       "start_line": 119,
       "end_line": 119,
       "raw": "\n"
     },
     {
-      "id": "b000077",
+      "id": "b000078",
       "kind": "paragraph",
       "start_line": 120,
       "end_line": 123,
       "raw": "Zero, overflowing or greater-than-64MP output, nonfinite or out-of-bounds corners, crossed or\ndegenerate quadrilaterals, a projective pole and unsupported interpolation are rejected before\npublishing any pixels. This API is a raster operation: document layers, masks, animation, history,\nUI and color profiles remain the caller's responsibility.\n"
     },
     {
-      "id": "b000078",
+      "id": "b000079",
       "kind": "blank",
       "start_line": 124,
       "end_line": 124,
       "raw": "\n"
     },
     {
-      "id": "b000079",
       "kind": "paragraph",
       "start_line": 125,
       "end_line": 127,
-      "raw": "The installed SDK places its MIT license and the Photocraft and Lightcraft MIT notices under\n`share/licenses/iiGraphicAdjust`; applications that distribute the static library must include\nthese notices with their bundle or package.\n"
+      "raw": "The installed SDK places its Apache-2.0 license, NOTICE, and the Photocraft and Lightcraft MIT notices under\n`share/licenses/iiGraphicAdjust`; applications that distribute the static library must include\nthese notices with their bundle or package.\n",
+      "id": "b000080"
     }
   ],
   "outline": [
@@ -902,7 +909,7 @@
       "start_line": 103
     },
     {
-      "block_id": "b000073",
+      "block_id": "b000074",
       "parent_id": "b000001",
       "level": 2,
       "title": "Perspective crop",
@@ -934,6 +941,13 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000037",
+        "line": 55,
+        "text": "With no constraints, the lens model alone does not remap pixels; only output Scale can change the image, matching the source's mesh solve. `constraintResidual` measures the maximum mapped deviation from each curve's endpoint chord in pixels. It is a diagnostic, not an enforced success threshold.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000061",
         "line": 95,
         "text": "- Field: `pastes`; Range / default: At most 32. Borrowed source `ImageView` must remain alive throughout the call.",
@@ -948,7 +962,7 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000079",
+        "block_id": "b000080",
         "line": 126,
         "text": "`share/licenses/iiGraphicAdjust`; applications that distribute the static library must include",
         "basis": "lexical_match",
@@ -968,7 +982,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
