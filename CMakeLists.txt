@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(iiGraphicAdjust VERSION 0.6.2 LANGUAGES CXX)
+project(iiGraphicAdjust VERSION 0.6.3 LANGUAGES CXX)
 include(./cmake/ModuleImports.cmake)
 if(UNIX AND PROJECT_IS_TOP_LEVEL)
     include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/ResourceLinks.cmake")
@@ -55,6 +55,7 @@ set(_adjust_public_headers
     "${CMAKE_CURRENT_SOURCE_DIR}/src/Core/Image.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/Raw/RawProcessing.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/Development/PhotoOperations.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/Development/ScannedPhotoSplit.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/Masks/LocalCorrections.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/Filters/SampleFilters.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/Development/Adjustments.h"
@@ -107,6 +108,7 @@ add_library(iiGraphicAdjust
     src/Core/Image.cpp
     src/Raw/RawProcessing.cpp
     src/Development/PhotoOperations.cpp
+    src/Development/ScannedPhotoSplit.cpp
     src/Filters/SampleFilters.cpp
     src/Development/Adjustments.cpp
     src/Development/Effects.cpp
@@ -170,6 +172,7 @@ if(IIGRAPHICADJUST_BUILD_PYTHON)
         src/Python/ContentPython.cpp
         src/Python/LayerPython.cpp
         src/Python/GeometryPython.cpp
+        src/Python/ScannedPhotoPython.cpp
         src/Python/GalleryAPython.cpp
         src/Python/GalleryBPython.cpp
         src/Python/GalleryCPython.cpp
@@ -231,6 +234,9 @@ if(BUILD_TESTING)
     add_executable(iiGraphicAdjustEqualizeSelectionTests tests/equalize_selection.cpp)
     target_link_libraries(iiGraphicAdjustEqualizeSelectionTests PRIVATE iiGraphicAdjust::iiGraphicAdjust)
     add_test(NAME iiGraphicAdjust.equalize_selection COMMAND iiGraphicAdjustEqualizeSelectionTests)
+    add_executable(iiGraphicAdjustScannedPhotoSplitTests tests/scanned_photo_split.cpp)
+    target_link_libraries(iiGraphicAdjustScannedPhotoSplitTests PRIVATE iiGraphicAdjust::iiGraphicAdjust)
+    add_test(NAME iiGraphicAdjust.scanned_photo_split COMMAND iiGraphicAdjustScannedPhotoSplitTests)
     set(_adjust_python_installed_check)
     if(IIGRAPHICADJUST_BUILD_PYTHON)
         list(APPEND _adjust_python_installed_check --python "${Python3_EXECUTABLE}"
@@ -245,6 +251,9 @@ if(BUILD_TESTING)
     add_test(NAME iiGraphicAdjust.advanced.documentation
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/sync_editing_docs.py" --check)
     if(IIGRAPHICADJUST_BUILD_PYTHON)
+        add_test(NAME iiGraphicAdjust.scanned_photo_split_python
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/scanned_photo_split_python.py"
+                "$<TARGET_FILE_DIR:_iigraphicadjust>" "${CMAKE_CURRENT_SOURCE_DIR}/src/Python")
         add_test(NAME iiGraphicAdjust.equalize_selection_python
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/equalize_selection_python.py"
                 "$<TARGET_FILE_DIR:_iigraphicadjust>" "${CMAKE_CURRENT_SOURCE_DIR}/src/Python")

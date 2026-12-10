@@ -21,7 +21,7 @@
       "document_id": "urn:iisacc:document:0b079fc9bae7645d722a81a3006638badfc25439fb8a916f75b6669470c2619d",
       "source": "README.md",
       "agent_json": "docs/Entrypoints/README.agent.json",
-      "source_sha256": "259939944712059fdfb523f4fe4fbb9341e94a37b189018f6b4f7e86dbf78aff",
+      "source_sha256": "6945c13178cf21127974d528f30224f6465a5f06e9448d017042dd4cf1e36b2a",
       "role": "overview"
     },
     {
@@ -282,6 +282,13 @@
       "agent_json": "docs/EqualizeSelection.agent.json",
       "source_sha256": "74d57172a7f03192af446faf2d976251b4db20369337745ba200dbeace2e4b8b",
       "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:4f532a43e57117ffa478339f9b583558f22a5e12a22978fa0f72dd40970c205d",
+      "source": "docs/SCANNED_PHOTO_SPLIT.md",
+      "agent_json": "docs/SCANNED_PHOTO_SPLIT.agent.json",
+      "source_sha256": "b658230a68f94f97853daa0ecf3cd51869b88218b504ebf12c301b9368d49e05",
+      "role": "contract"
     }
   ],
   "layout": {

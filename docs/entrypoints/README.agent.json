@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "259939944712059fdfb523f4fe4fbb9341e94a37b189018f6b4f7e86dbf78aff",
-    "bytes": 16626,
+    "sha256": "6945c13178cf21127974d528f30224f6465a5f06e9448d017042dd4cf1e36b2a",
+    "bytes": 16718,
     "line_count": 212,
     "encoding": "utf-8",
     "language": "en"
@@ -71,7 +71,7 @@
       "kind": "paragraph",
       "start_line": 7,
       "end_line": 9,
-      "raw": "Package release: **0.6.1** (2026-10-19). This maintenance release follows the\nconcurrently completed 0.6.0 object API implementation. Build, full tests and\ninstallation are verified together against this final source snapshot.\n"
+      "raw": "Package version: **0.6.3**. The scanned-photo SDK operation is implemented.\nThe macOS build and tests passed; Windows and Linux are cross-compiled.\nCongregation desktop integration passed macOS tests; other desktop cross builds are in progress.\n"
     },
     {
       "id": "b000008",
@@ -85,7 +85,7 @@
       "kind": "paragraph",
       "start_line": 12,
       "end_line": 12,
-      "raw": "C++23 CPU SDK for raster color adjustment, image effects and alpha compositing. Version **0.6.1**. Processing uses caller-provided image data and the standard-only iiSDKCore Contracts foundation. The library does not create files; applications provide file loading and publishing separately, for example through iiFileProvider. There is no Qt dependency.\n"
+      "raw": "C++23 CPU SDK for raster color adjustment, image effects and alpha compositing. Version **0.6.3**. Processing uses caller-provided image data and the standard-only iiSDKCore Contracts foundation. The library does not create files; applications provide file loading and publishing separately, for example through iiFileProvider. There is no Qt dependency. See the [scanned-photo separation contract](docs/SCANNED_PHOTO_SPLIT.md).\n"
     },
     {
       "id": "b000010",
@@ -1137,6 +1137,13 @@
         "target": "docs/WindowsBuildAndRun.md",
         "kind": "relative",
         "line": 5
+      },
+      {
+        "block_id": "b000009",
+        "label": "scanned-photo separation contract",
+        "target": "docs/SCANNED_PHOTO_SPLIT.md",
+        "kind": "local",
+        "line": 12
       },
       {
         "block_id": "b000013",

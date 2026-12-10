@@ -26,6 +26,31 @@ def reserve_build(build, token):
     return path
 
 
+def verified_build_directory(source, raw_build):
+    """Accept only this source's direct build or an iiSDKBuilder child build.
+
+    The resolved path must stay below the project's build root, and its CMake
+    cache must identify the same source. This keeps temporary consumer builds
+    away from other projects without assuming a particular kit name.
+    """
+    source = source.resolve(strict=True)
+    raw_build = Path(raw_build)
+    if raw_build.is_symlink():
+        raise ValueError("Build workspace cannot be a symlink")
+    build = raw_build.resolve(strict=True)
+    root = (source / "build").resolve(strict=True)
+    if build != root and root not in build.parents:
+        raise ValueError("Build workspace is outside this project's build directory")
+    try:
+        entries = [line.split("=", 1)[1] for line in (build / "CMakeCache.txt").read_text().splitlines()
+                   if line.startswith("CMAKE_HOME_DIRECTORY:INTERNAL=")]
+        if len(entries) != 1 or Path(entries[0]).resolve(strict=True) != source:
+            raise ValueError("Build cache belongs to a different source")
+    except (OSError, IndexError) as error:
+        raise ValueError("Build cache cannot be verified") from error
+    return build
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "build", "workspace", "cmake", "config"):
@@ -43,8 +68,9 @@ def main():
     state = source / "resources/.t"
     if raw_build.is_symlink() or raw_workspace.is_symlink() or state.is_symlink():
         raise ValueError("Build and resource workspaces must be direct directories")
-    build, workspace, state = (p.resolve(strict=True) for p in (raw_build, raw_workspace, state))
-    if build != (source / "build").resolve() or workspace.parent != state:
+    build = verified_build_directory(source, raw_build)
+    workspace, state = (p.resolve(strict=True) for p in (raw_workspace, state))
+    if workspace.parent != state:
         raise ValueError("Package test must use this project's build and resource workspace")
     cache = (build / "CMakeCache.txt").read_text()
     for name in ("BINDIR", "DATADIR", "DATAROOTDIR", "INCLUDEDIR", "LIBDIR"):

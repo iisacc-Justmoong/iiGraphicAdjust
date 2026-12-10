@@ -28,6 +28,7 @@ PYBIND11_MODULE(_iigraphicadjust, module) {
     bindContent(module);
     bindLayers(module);
     bindGeometry(module);
+    bindScannedPhoto(module);
     bindGalleryA(module);
     bindGalleryB(module);
     bindGalleryC(module);

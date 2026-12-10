@@ -1,0 +1,135 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:4f532a43e57117ffa478339f9b583558f22a5e12a22978fa0f72dd40970c205d",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiGraphicAdjust",
+    "name": "iiGraphicAdjust",
+    "root": "SDK/iiGraphicAdjust",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/SCANNED_PHOTO_SPLIT.md",
+    "sha256": "b658230a68f94f97853daa0ecf3cd51869b88218b504ebf12c301b9368d49e05",
+    "bytes": 3048,
+    "line_count": 11,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "스캔 사진 자동 분리 계약",
+    "role": "contract",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# 스캔 사진 자동 분리 계약\n",
+      "level": 1,
+      "title": "스캔 사진 자동 분리 계약"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "상태: C++·Python SDK 연산을 구현했다. macOS의 자동 검사 221개가 통과했고 Windows·Linux는 교차 컴파일했다. 대상 운영체제에서 실행한 검증은 없다. Congregation의 `File > Automate > Crop and Straighten Photos` 메뉴와 에이전트 연결은 macOS 자동 검사를 통과했으며 다른 데스크톱 타깃 교차 빌드는 진행 중이다. Photoshop은 균일한 배경에 서로 떨어져 스캔된 사진들을 감지하고 각각 자르고 바로 세워 별도 문서로 연다. [Adobe 설명](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/crop-and-straighten-images.html). 한 장만 선택해 처리하는 보조 경로도 나머지 입력을 변경하지 않는다.\n"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "호출자는 유효한 정규화 sRGB 직선 알파 이미지, 선택적인 유한 처리 영역, 배경과 사진의 구분 허용치, 최소 크기·직사각형 적합도 및 픽셀·경계·출력·연산 예산을 명시한다. 전체 입력 이미지에 픽셀 예산을 적용하고, 선택 영역의 각 변은 2²⁶ 픽셀 이하로 제한한다. 배경 추정은 입력 영역의 테두리에서 수행하며 사진이 배경과 구별되고 테두리 및 다른 사진과 분리된 스캔을 대상으로 한다. 경계 대비가 없거나 겹치거나 잘려 있어 안전하게 판단할 수 없는 경우 무관한 사진을 만들어내지 않고 오류를 반환한다. 사진 내용이 배경색과 유사하거나 사진 간격이 부족한 모든 실제 스캔에서 성공한다는 보장은 없다.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n"
+    },
+    {
+      "id": "b000007",
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "연산은 검출된 각 사진의 원본 좌표 경계, 바로 세우기 변환 및 독립 소유 RGBA 결과를 반환한다. 결과 순서와 동률은 같은 입력·설정에서 결정적이다. 입력을 변경하거나 파일·창·전역 설정에 접근하지 않는다. 보간은 알파를 올바르게 취급하며 원본 영역 밖의 픽셀을 임의로 읽지 않는다. 무효한 수치, 주소 범위·예산 초과, 할당 실패 또는 모호한 경계는 부분 결과 없이 실패한다.\n"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "C++ 공개 API는 한 번의 실행 메서드에 불변 입력과 한도를 주입하고 소유된 결과를 반환한다. Python API도 같은 검출·변환과 오류를 노출한다. 여러 새 문서의 생성·이름·게시·취소는 SDK가 아니라 상위 애플리케이션 소유자가 순서와 수명을 관리한다. 메뉴의 기본 정책은 교체 가능한 리소스로 제공하고, 상세 보정 화면 없이 자동 실행하되 원본 문서를 보존한다.\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "paragraph",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "자동 검사는 여러 장의 분리된 직사각형, 회전, 모서리와 색상, 투명 알파, 선택 영역, 작은 잡음, 균일한 빈 스캔, 잘린 사진·접촉·모호한 배경, 비정상 수치 및 예산 초과를 포함한다. 원본 불변성과 원자적 실패, 결정성, C++·Python 및 독립 설치 소비자를 확인한다. 플랫폼별 교차 컴파일과 실제 대상 운영체제 실행은 구분한다.\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "스캔 사진 자동 분리 계약",
+      "anchor": "스캔-사진-자동-분리-계약",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "Adobe 설명",
+        "target": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/crop-and-straighten-images.html",
+        "kind": "external",
+        "line": 3
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

@@ -4,12 +4,12 @@ Sources and adjacent headers are grouped by responsibility under `src/`; see [so
 
 [Windows build and execution](docs/WindowsBuildAndRun.md)
 
-Package release: **0.6.1** (2026-10-19). This maintenance release follows the
-concurrently completed 0.6.0 object API implementation. Build, full tests and
-installation are verified together against this final source snapshot.
+Package version: **0.6.3**. The scanned-photo SDK operation is implemented.
+The macOS build and tests passed; Windows and Linux are cross-compiled.
+Congregation desktop integration passed macOS tests; other desktop cross builds are in progress.
 
 
-C++23 CPU SDK for raster color adjustment, image effects and alpha compositing. Version **0.6.1**. Processing uses caller-provided image data and the standard-only iiSDKCore Contracts foundation. The library does not create files; applications provide file loading and publishing separately, for example through iiFileProvider. There is no Qt dependency.
+C++23 CPU SDK for raster color adjustment, image effects and alpha compositing. Version **0.6.3**. Processing uses caller-provided image data and the standard-only iiSDKCore Contracts foundation. The library does not create files; applications provide file loading and publishing separately, for example through iiFileProvider. There is no Qt dependency. See the [scanned-photo separation contract](docs/SCANNED_PHOTO_SPLIT.md).
 
 ## Features
 

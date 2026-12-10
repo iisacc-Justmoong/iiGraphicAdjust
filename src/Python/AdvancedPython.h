@@ -21,6 +21,7 @@ template<class T> T checked(Result<T> result) {
 void bindContent(py::module_&);
 void bindLayers(py::module_&);
 void bindGeometry(py::module_&);
+void bindScannedPhoto(py::module_&);
 void bindGalleryA(py::module_&);
 void bindGalleryB(py::module_&);
 void bindGalleryC(py::module_&);

@@ -5,6 +5,26 @@ import installed_checks as checks
 import ii_file_provider as provider
 
 class InstalledChecksPolicy(unittest.TestCase):
+    def test_builder_build_must_belong_to_project(self):
+        # iiSDKBuilder keeps the project build below build/kits; accept it only
+        # when its own cache names this source and reject escape or a mismatch.
+        owner = Path.cwd() / "builder-path-policy"
+        source = owner / "source"
+        nested = source / "build/kits/host/Release/sdk/iiGraphicAdjust/isolated/build"
+        other = owner / "outside"
+        nested.mkdir(parents=True)
+        other.mkdir(parents=True)
+        cache = nested / "CMakeCache.txt"
+        cache.write_text("CMAKE_HOME_DIRECTORY:INTERNAL=" + str(source) + "\n")
+        try:
+            self.assertEqual(checks.verified_build_directory(source, nested), nested.resolve())
+            with self.assertRaises(ValueError): checks.verified_build_directory(source, other)
+            cache.write_text("CMAKE_HOME_DIRECTORY:INTERNAL=" + str(other) + "\n")
+            with self.assertRaises(ValueError): checks.verified_build_directory(source, nested)
+        finally:
+            import shutil
+            shutil.rmtree(owner)
+
     def test_manifest_redirect_requires_exact_paths(self):
         build, workspace = Path("/project/build"), Path("/project/resources/.t/abcd")
         text = str(build / "install_local_manifest.txt") + "\n" + str(build / "${CMAKE_INSTALL_MANIFEST}")
