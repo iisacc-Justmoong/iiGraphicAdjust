@@ -1142,7 +1142,7 @@
         "block_id": "b000009",
         "label": "scanned-photo separation contract",
         "target": "docs/SCANNED_PHOTO_SPLIT.md",
-        "kind": "local",
+        "kind": "relative",
         "line": 12
       },
       {

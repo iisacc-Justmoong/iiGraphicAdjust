@@ -12,7 +12,7 @@
   "documents": [
     {
       "document_id": "urn:iisacc:document:eceba21bf8dda3d788a34109f00d0236cb2c3ff825292e6f5f414f26039ec097",
-      "source": "AGENT.md",
+      "source": "AGENTS.md",
       "agent_json": "docs/Entrypoints/AGENT.agent.json",
       "source_sha256": "68782d8387a754ac6b3a78e38711176c16fbdc0ff2efac109cb9c940127c5fd6",
       "role": "instructions"
@@ -259,7 +259,7 @@
       "document_id": "urn:iisacc:document:f303ba48f8aa84628cd341c684481588c7141376ef283957b9f4891493b08165",
       "source": "docs/WindowsBuildAndRun.md",
       "agent_json": "docs/WindowsBuildAndRun.agent.json",
-      "source_sha256": "5cb79f51ad8953b05c7a44975886594cfe618d1da100c195273ec2bc577f8d79",
+      "source_sha256": "45cf79f1eb7afcc98b17f22e1d2ab424b2a3d8d6085754b19edf6e45af844d40",
       "role": "guide"
     },
     {
@@ -293,7 +293,7 @@
   ],
   "layout": {
     "human_entry": "README.md",
-    "agent_entry": "AGENT.md",
+    "agent_entry": "AGENTS.md",
     "human_format": "markdown",
     "agent_format": "structured_json",
     "source_authority": "markdown"

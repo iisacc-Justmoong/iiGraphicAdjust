@@ -9,7 +9,7 @@
     "kind": "sdk"
   },
   "source": {
-    "path": "AGENT.md",
+    "path": "AGENTS.md",
     "sha256": "68782d8387a754ac6b3a78e38711176c16fbdc0ff2efac109cb9c940127c5fd6",
     "bytes": 1696,
     "line_count": 22,

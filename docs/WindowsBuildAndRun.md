@@ -39,6 +39,9 @@ $prefix = (Join-Path $env:USERPROFILE '.local/SDK/iiGraphicAdjust').Replace('\',
 
 ## 구성과 빌드
 
+Windows 홈 디렉터리는 SDK 패키지 탐색 전에 CMake 경로로 정규화한다. 따라서 역슬래시가 포함된 `HOME` 또는 `USERPROFILE`도 vcpkg 구성 단계에서 이스케이프 오류를 일으키지 않는다.
+테스트 작업 공간의 경로 인자는 Windows 구분자를 따르며 CMake가 기록한 설치 manifest 경로는 슬래시 표기로 비교한다. 문서 투영 검사는 현재 지침 파일 `AGENTS.md`를 사용한다.
+
 ```powershell
 $configure = @(
     '-S', '.', '-B', 'build', '-G', 'Ninja'

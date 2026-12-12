@@ -27,8 +27,8 @@ class InstalledChecksPolicy(unittest.TestCase):
 
     def test_manifest_redirect_requires_exact_paths(self):
         build, workspace = Path("/project/build"), Path("/project/resources/.t/abcd")
-        text = str(build / "install_local_manifest.txt") + "\n" + str(build / "${CMAKE_INSTALL_MANIFEST}")
-        self.assertNotIn(str(build), checks.redirect_manifest(text, build, workspace))
+        text = (build / "install_local_manifest.txt").as_posix() + "\n" + (build / "${CMAKE_INSTALL_MANIFEST}").as_posix()
+        self.assertNotIn(build.as_posix(), checks.redirect_manifest(text, build, workspace))
         with self.assertRaises(ValueError):
             checks.redirect_manifest(text + "\n" + text, build, workspace)
 

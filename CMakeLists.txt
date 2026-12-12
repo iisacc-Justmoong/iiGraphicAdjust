@@ -30,9 +30,11 @@ include(CTest)
 set(_adjust_core_hints)
 if(NOT CMAKE_CROSSCOMPILING)
     if(DEFINED ENV{HOME} AND NOT "$ENV{HOME}" STREQUAL "")
-        list(APPEND _adjust_core_hints "$ENV{HOME}/.local/SDK/iiSDKCore")
+        file(TO_CMAKE_PATH "$ENV{HOME}" _adjust_home)
+        list(APPEND _adjust_core_hints "${_adjust_home}/.local/SDK/iiSDKCore")
     elseif(DEFINED ENV{USERPROFILE} AND NOT "$ENV{USERPROFILE}" STREQUAL "")
-        list(APPEND _adjust_core_hints "$ENV{USERPROFILE}/.local/SDK/iiSDKCore")
+        file(TO_CMAKE_PATH "$ENV{USERPROFILE}" _adjust_home)
+        list(APPEND _adjust_core_hints "${_adjust_home}/.local/SDK/iiSDKCore")
     endif()
 endif()
 find_package(iiSDKCore 0.20 CONFIG REQUIRED COMPONENTS Contracts HINTS ${_adjust_core_hints})
@@ -228,6 +230,13 @@ install(DIRECTORY third_party/ DESTINATION ${CMAKE_INSTALL_DATADIR}/iiGraphicAdj
 
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    if(WIN32)
+        add_test(NAME iiGraphicAdjust.windows_home_configure COMMAND "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/windows_home_configure.py"
+            "${CMAKE_COMMAND}" "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}"
+            "${CMAKE_GENERATOR}" "${CMAKE_CXX_COMPILER}" "${CMAKE_TOOLCHAIN_FILE}" "${iiSDKCore_DIR}")
+        set_tests_properties(iiGraphicAdjust.windows_home_configure PROPERTIES TIMEOUT 120)
+    endif()
     add_executable(iiGraphicAdjustDefringeTests tests/layer_defringe.cpp)
     target_link_libraries(iiGraphicAdjustDefringeTests PRIVATE iiGraphicAdjust::iiGraphicAdjust)
     add_test(NAME iiGraphicAdjust.layer_defringe COMMAND iiGraphicAdjustDefringeTests)

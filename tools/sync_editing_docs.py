@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = {"id": "urn:iisacc:project:SDK%2FiiGraphicAdjust", "name": "iiGraphicAdjust",
            "root": "SDK/iiGraphicAdjust", "kind": "sdk"}
-DOCUMENTS = (("AGENT.md", "docs/Entrypoints/AGENT.agent.json", "instructions", "ko"),
+DOCUMENTS = (("AGENTS.md", "docs/Entrypoints/AGENT.agent.json", "instructions", "ko"),
              ("README.md", "docs/Entrypoints/README.agent.json", "overview", "en"),
              ("docs/AdvancedEditing.md", "docs/AdvancedEditing.agent.json", "guide", "ko"))
 LIST = re.compile(r"^\s*([-*+]|\d+[.)])\s+(.*)")
@@ -124,9 +124,11 @@ def convert(source, target, role, language):
 
 index_path = ROOT/"docs/agent-index.json"
 index = json.loads(index_path.read_text(encoding="utf-8"))
+index["layout"]["agent_entry"] = "AGENTS.md"
 updates = [convert(*entry) for entry in DOCUMENTS]
 for update in updates:
-    existing = next((i for i, entry in enumerate(index["documents"]) if entry["source"] == update["source"]), None)
+    existing = next((i for i, entry in enumerate(index["documents"])
+                     if entry["source"] == update["source"] or entry["agent_json"] == update["agent_json"]), None)
     if existing is None:
         position = next((i for i, entry in enumerate(index["documents"])
                          if entry["source"].startswith("docs/") and entry["source"] > update["source"]), len(index["documents"]))
