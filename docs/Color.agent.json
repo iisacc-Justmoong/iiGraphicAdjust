@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Color.md",
-    "sha256": "05baa5e69591d20e492ee918fb0b70f8fd5a141c535426b7c58637ecb8da9d05",
-    "bytes": 10994,
-    "line_count": 200,
+    "sha256": "9f99af03cea3b43246fcb5ef16aa5533a64160c1b2123def2da33147e176ac90",
+    "bytes": 12240,
+    "line_count": 211,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -600,69 +600,155 @@
       "raw": "\n"
     },
     {
-      "id": "b000073",
       "kind": "paragraph",
       "start_line": 174,
-      "end_line": 180,
-      "raw": "Each image's mean and population standard deviation are computed per channel in\nlinear sRGB with each sample weighted by alpha. Hidden RGB never enters statistics.\nThe variance uses a two-pass centered sum. Each visible source channel is mapped to\n`referenceMean + (linearSource - sourceMean) * referenceStd/sourceStd`.\nA source standard deviation through `1e-12` uses ratio one, avoiding an undefined\nzero-variance division. Constant source pixels consequently map to reference means;\nno detail is fabricated from a constant channel.\n"
+      "end_line": 174,
+      "raw": "`matchColorSelection`과 C++·Python의 `MatchColorSelectionPass`는 보정할 영상과 기준 영상의 통계에 서로 다른 선택 커버리지를 전달한다. 각 커버리지는 해당 영상의 알파와 곱해 통계 가중치로 사용하며, 생략하면 전체 보이는 픽셀을 사용한다. 반환 영상에는 선택 경계 밖도 같은 변환을 적용하므로 최종 적용 영역은 호출자가 별도로 결정한다. 선택 크기가 영상과 다르거나, 값이 유한한 0부터 1이 아니거나, 선택된 가시 표본이 없으면 오류를 반환한다. 전체 커버리지와 선택 생략은 기존 `matchColor`와 같은 결과이다.\n",
+      "id": "b000073"
     },
     {
       "id": "b000074",
       "kind": "blank",
-      "start_line": 181,
-      "end_line": 181,
+      "start_line": 175,
+      "end_line": 175,
       "raw": "\n"
     },
     {
-      "id": "b000075",
       "kind": "paragraph",
-      "start_line": 182,
-      "end_line": 188,
-      "raw": "`neutralize=true` replaces all three target means with the reference's weighted linear\nluminance mean, removing the mean color cast of the matched result. It does not\nperform an independent white-balance estimate. `luminance` in `[0,2]` multiplies the\nmatched linear weighted luminance. `colorIntensity` in `[0,2]` scales deviations from\nthat luminance. The resulting linear channels are clipped and sRGB encoded once.\n`fade` in `[0,1]` then interpolates encoded RGB back to the original; full fade is an\nexact copy. Default luminance and color intensity are one, and default fade is zero.\n"
+      "start_line": 176,
+      "end_line": 176,
+      "raw": "입력 영상과 마스크는 동기 호출 중에만 빌려 읽으며 결과는 독립 소유한다. 문서·파일·UI·전역 자원에 접근하지 않는다. 이 계산은 Photoshop의 비공개 색상 일치 알고리즘과 픽셀 단위 동등성을 주장하지 않는다.\n",
+      "id": "b000075"
     },
     {
       "id": "b000076",
       "kind": "blank",
-      "start_line": 189,
-      "end_line": 189,
+      "start_line": 177,
+      "end_line": 177,
       "raw": "\n"
     },
     {
       "id": "b000077",
       "kind": "paragraph",
-      "start_line": 190,
-      "end_line": 191,
-      "raw": "The statistical match is per channel in linear RGB, not a Photoshop or perceptual\nLab transfer. It can clip out-of-gamut channels and does not transfer local texture.\n"
+      "start_line": 178,
+      "end_line": 184,
+      "raw": "Each image's mean and population standard deviation are computed per channel in\nlinear sRGB with each sample weighted by alpha. Hidden RGB never enters statistics.\nThe variance uses a two-pass centered sum. Each visible source channel is mapped to\n`referenceMean + (linearSource - sourceMean) * referenceStd/sourceStd`.\nA source standard deviation through `1e-12` uses ratio one, avoiding an undefined\nzero-variance division. Constant source pixels consequently map to reference means;\nno detail is fabricated from a constant channel.\n"
     },
     {
       "id": "b000078",
       "kind": "blank",
-      "start_line": 192,
-      "end_line": 192,
+      "start_line": 185,
+      "end_line": 185,
       "raw": "\n"
     },
     {
       "id": "b000079",
-      "kind": "heading",
-      "start_line": 193,
-      "end_line": 193,
-      "raw": "## Validation coverage\n",
-      "level": 2,
-      "title": "Validation coverage"
+      "kind": "paragraph",
+      "start_line": 186,
+      "end_line": 192,
+      "raw": "`neutralize=true` replaces all three target means with the reference's weighted linear\nluminance mean, removing the mean color cast of the matched result. It does not\nperform an independent white-balance estimate. `luminance` in `[0,2]` multiplies the\nmatched linear weighted luminance. `colorIntensity` in `[0,2]` scales deviations from\nthat luminance. The resulting linear channels are clipped and sRGB encoded once.\n`fade` in `[0,1]` then interpolates encoded RGB back to the original; full fade is an\nexact copy. Default luminance and color intensity are one, and default fade is zero.\n"
     },
     {
       "id": "b000080",
       "kind": "blank",
-      "start_line": 194,
-      "end_line": 194,
+      "start_line": 193,
+      "end_line": 193,
       "raw": "\n"
     },
     {
       "id": "b000081",
       "kind": "paragraph",
-      "start_line": 195,
-      "end_line": 200,
+      "start_line": 194,
+      "end_line": 195,
+      "raw": "The statistical match is per channel in linear RGB, not a Photoshop or perceptual\nLab transfer. It can clip out-of-gamut channels and does not transfer local texture.\n"
+    },
+    {
+      "id": "b000082",
+      "kind": "blank",
+      "start_line": 196,
+      "end_line": 196,
+      "raw": "\n"
+    },
+    {
+      "id": "b000083",
+      "kind": "heading",
+      "start_line": 197,
+      "end_line": 197,
+      "raw": "## Validation coverage\n",
+      "level": 2,
+      "title": "Validation coverage"
+    },
+    {
+      "id": "b000084",
+      "kind": "blank",
+      "start_line": 198,
+      "end_line": 198,
+      "raw": "\n"
+    },
+    {
+      "id": "b000085",
+      "kind": "paragraph",
+      "start_line": 199,
+      "end_line": 204,
       "raw": "`iiGraphicAdjustColorTests` exposes `hue`, `vibrance`, `balance`, `black-white`,\n`filter`, `mixer`, `selective`, `replace`, `match`, `validation` and `invariants`.\nTests include independent numerical vectors, smooth falloff values, linear mean and\nvariance transfer, alpha-weighted statistics, finite extreme settings, gray protection,\nsubnormal RGB, invalid enums/NaN/inactive controls, exact neutral copies, detached\nstorage, input immutability, alpha preservation and hidden-RGB preservation.\n"
+    },
+    {
+      "id": "b000086",
+      "kind": "blank",
+      "start_line": 205,
+      "end_line": 205,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 206,
+      "end_line": 206,
+      "raw": "---\n",
+      "id": "b000087"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 207,
+      "end_line": 207,
+      "raw": "수정: Codex (GPT-6) · 2026-12-21 11:41 KST · Match Color의 선택 통계와 C++·Python 계약을 추가한다.\n",
+      "id": "b000088"
+    },
+    {
+      "id": "b000089",
+      "kind": "blank",
+      "start_line": 208,
+      "end_line": 208,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 209,
+      "end_line": 209,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000090"
+    },
+    {
+      "id": "b000091",
+      "kind": "blank",
+      "start_line": 210,
+      "end_line": 210,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 211,
+      "end_line": 211,
+      "raw": "- 변경: Codex | 2026-12-21T11:41:00+09:00 | 양쪽 선택 가중치, 입력 소유권, 오류와 적용 영역의 책임을 기록한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-21T11:41:00+09:00 | 양쪽 선택 가중치, 입력 소유권, 오류와 적용 영역의 책임을 기록한다.",
+          "checked": null
+        }
+      ],
+      "id": "b000092"
     }
   ],
   "outline": [
@@ -747,12 +833,20 @@
       "start_line": 161
     },
     {
-      "block_id": "b000079",
+      "block_id": "b000083",
       "parent_id": "b000001",
       "level": 2,
       "title": "Validation coverage",
       "anchor": "validation-coverage",
-      "start_line": 193
+      "start_line": 197
+    },
+    {
+      "block_id": "b000090",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 209
     }
   ],
   "indexes": {
@@ -765,6 +859,13 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000063",
+        "line": 155,
+        "text": "influence. A zero fuzziness matches only distances through `1e-12`.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000071",
         "line": 169,
         "text": "Source and reference may have different dimensions. Both are validated and must have",
@@ -772,8 +873,15 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000073",
-        "line": 175,
+        "block_id": "b000075",
+        "line": 176,
+        "text": "입력 영상과 마스크는 동기 호출 중에만 빌려 읽으며 결과는 독립 소유한다. 문서·파일·UI·전역 자원에 접근하지 않는다. 이 계산은 Photoshop의 비공개 색상 일치 알고리즘과 픽셀 단위 동등성을 주장하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000077",
+        "line": 179,
         "text": "linear sRGB with each sample weighted by alpha. Hidden RGB never enters statistics.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -792,7 +900,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

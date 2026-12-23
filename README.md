@@ -4,12 +4,12 @@ Sources and adjacent headers are grouped by responsibility under `src/`; see [so
 
 [Windows build and execution](docs/WindowsBuildAndRun.md)
 
-Package version: **0.6.3**. The scanned-photo SDK operation is implemented.
+Package version: **0.6.4**. The scanned-photo SDK operation is implemented.
 The macOS build and tests passed; Windows and Linux are cross-compiled.
 Congregation desktop integration passed macOS tests; other desktop cross builds are in progress.
 
 
-C++23 CPU SDK for raster color adjustment, image effects and alpha compositing. Version **0.6.3**. Processing uses caller-provided image data and the standard-only iiSDKCore Contracts foundation. The library does not create files; applications provide file loading and publishing separately, for example through iiFileProvider. There is no Qt dependency. See the [scanned-photo separation contract](docs/SCANNED_PHOTO_SPLIT.md).
+C++23 CPU SDK for raster color adjustment, image effects and alpha compositing. Version **0.6.4**. Processing uses caller-provided image data and the standard-only iiSDKCore Contracts foundation. The library does not create files; applications provide file loading and publishing separately, for example through iiFileProvider. There is no Qt dependency. See the [scanned-photo separation contract](docs/SCANNED_PHOTO_SPLIT.md).
 
 ## Features
 
@@ -74,7 +74,7 @@ Version 0.3.0 adds 27 public Lightroom-style development and masking operations,
 Version 0.2.0 adds APIs corresponding to the 22 classic Photoshop/PhotoCraft adjustment categories and three automatic corrections. This is independent processing with documented numeric contracts, not Photoshop binary or pixel compatibility.
 
 - Tone: Brightness/Contrast, per-channel Levels and Curves, Exposure with offset/gamma, Shadows/Highlights, Invert, Posterize, Threshold, Equalize, Auto Levels/Auto Tone, Auto Contrast and Auto Color.
-- Color: targeted Hue/Saturation and colorize, Vibrance, tone-range Color Balance, six-color Black & White, Photo Filter, Channel Mixer, nine-range Selective Color, Desaturate, Replace Color and reference-image Match Color.
+- Color: targeted Hue/Saturation and colorize, Vibrance, tone-range Color Balance, six-color Black & White, Photo Filter, Channel Mixer, nine-range Selective Color, Desaturate, Replace Color and reference-image Match Color with independently weighted statistical selections.
 - Mapping: Gradient Map and Color Lookup with 1D/3D `.cube` parsing, trilinear/tetrahedral interpolation and optional ordered dither.
 - HDR Toning: linear HDR input above one, ExposureGamma and HighlightCompression, normalized sRGB output.
 
@@ -210,3 +210,10 @@ weights retain their respective licenses.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-21 11:41 KST · Match Color의 독립 선택 통계와 패키지 버전을 반영한다.
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-21T11:41:00+09:00 | Match Color의 선택 통계 API와 패키지 버전을 기록한다.

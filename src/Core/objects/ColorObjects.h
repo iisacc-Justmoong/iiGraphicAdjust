@@ -84,4 +84,15 @@ struct MatchColor final {
     }
 };
 
+// Stateless execution apart from caller-selected options. The operation only
+// borrows its inputs; the returned image owns its storage and leaves the input,
+// selections and reference unchanged. The caller serializes access.
+struct MatchColorSelectionPass final {
+    MatchColorOptions options;
+    [[nodiscard]] Result<Image> execute(ImageView source,ImageView reference,
+        std::optional<MaskView> sourceSelection={},std::optional<MaskView> referenceSelection={}) const {
+        return iiGraphicAdjust::matchColorSelection(source,reference,sourceSelection,referenceSelection,options);
+    }
+};
+
 } // namespace iiGraphicAdjust::objects

@@ -171,6 +171,10 @@ at least one pixel with positive alpha. If either has no visible sample, the fun
 returns `InvalidParameter`, including at full fade. It validates settings even when
 `fade=1` would otherwise preserve the source unchanged.
 
+`matchColorSelection`과 C++·Python의 `MatchColorSelectionPass`는 보정할 영상과 기준 영상의 통계에 서로 다른 선택 커버리지를 전달한다. 각 커버리지는 해당 영상의 알파와 곱해 통계 가중치로 사용하며, 생략하면 전체 보이는 픽셀을 사용한다. 반환 영상에는 선택 경계 밖도 같은 변환을 적용하므로 최종 적용 영역은 호출자가 별도로 결정한다. 선택 크기가 영상과 다르거나, 값이 유한한 0부터 1이 아니거나, 선택된 가시 표본이 없으면 오류를 반환한다. 전체 커버리지와 선택 생략은 기존 `matchColor`와 같은 결과이다.
+
+입력 영상과 마스크는 동기 호출 중에만 빌려 읽으며 결과는 독립 소유한다. 문서·파일·UI·전역 자원에 접근하지 않는다. 이 계산은 Photoshop의 비공개 색상 일치 알고리즘과 픽셀 단위 동등성을 주장하지 않는다.
+
 Each image's mean and population standard deviation are computed per channel in
 linear sRGB with each sample weighted by alpha. Hidden RGB never enters statistics.
 The variance uses a two-pass centered sum. Each visible source channel is mapped to
@@ -198,3 +202,10 @@ Tests include independent numerical vectors, smooth falloff values, linear mean 
 variance transfer, alpha-weighted statistics, finite extreme settings, gray protection,
 subnormal RGB, invalid enums/NaN/inactive controls, exact neutral copies, detached
 storage, input immutability, alpha preservation and hidden-RGB preservation.
+
+---
+수정: Codex (GPT-6) · 2026-12-21 11:41 KST · Match Color의 선택 통계와 C++·Python 계약을 추가한다.
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-21T11:41:00+09:00 | 양쪽 선택 가중치, 입력 소유권, 오류와 적용 영역의 책임을 기록한다.

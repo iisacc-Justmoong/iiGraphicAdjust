@@ -27,6 +27,7 @@ PYBIND11_MODULE(_iigraphicadjust, module) {
         .def_readwrite("b",&HdrRgba::b).def_readwrite("a",&HdrRgba::a);
     bindContent(module);
     bindLayers(module);
+    bindRadialBlur(module);
     bindGeometry(module);
     bindScannedPhoto(module);
     bindGalleryA(module);

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(iiGraphicAdjust VERSION 0.6.3 LANGUAGES CXX)
+project(iiGraphicAdjust VERSION 0.6.4 LANGUAGES CXX)
 include(./cmake/ModuleImports.cmake)
 if(UNIX AND PROJECT_IS_TOP_LEVEL)
     include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/ResourceLinks.cmake")
@@ -171,6 +171,7 @@ if(IIGRAPHICADJUST_BUILD_PYTHON)
         src/Python/AdvancedPython.cpp
         src/Python/ContentPython.cpp
         src/Python/LayerPython.cpp
+        src/Python/RadialBlurPython.cpp
         src/Python/GeometryPython.cpp
         src/Python/ScannedPhotoPython.cpp
         src/Python/GalleryAPython.cpp
@@ -234,6 +235,9 @@ if(BUILD_TESTING)
     add_executable(iiGraphicAdjustEqualizeSelectionTests tests/equalize_selection.cpp)
     target_link_libraries(iiGraphicAdjustEqualizeSelectionTests PRIVATE iiGraphicAdjust::iiGraphicAdjust)
     add_test(NAME iiGraphicAdjust.equalize_selection COMMAND iiGraphicAdjustEqualizeSelectionTests)
+    add_executable(iiGraphicAdjustMatchColorSelectionTests tests/match_color_selection.cpp)
+    target_link_libraries(iiGraphicAdjustMatchColorSelectionTests PRIVATE iiGraphicAdjust::iiGraphicAdjust)
+    add_test(NAME iiGraphicAdjust.match_color_selection COMMAND iiGraphicAdjustMatchColorSelectionTests)
     add_executable(iiGraphicAdjustScannedPhotoSplitTests tests/scanned_photo_split.cpp)
     target_link_libraries(iiGraphicAdjustScannedPhotoSplitTests PRIVATE iiGraphicAdjust::iiGraphicAdjust)
     add_test(NAME iiGraphicAdjust.scanned_photo_split COMMAND iiGraphicAdjustScannedPhotoSplitTests)
@@ -256,6 +260,12 @@ if(BUILD_TESTING)
                 "$<TARGET_FILE_DIR:_iigraphicadjust>" "${CMAKE_CURRENT_SOURCE_DIR}/src/Python")
         add_test(NAME iiGraphicAdjust.equalize_selection_python
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/equalize_selection_python.py"
+                "$<TARGET_FILE_DIR:_iigraphicadjust>" "${CMAKE_CURRENT_SOURCE_DIR}/src/Python")
+        add_test(NAME iiGraphicAdjust.match_color_selection_python
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/match_color_selection_python.py"
+                "$<TARGET_FILE_DIR:_iigraphicadjust>" "${CMAKE_CURRENT_SOURCE_DIR}/src/Python")
+        add_test(NAME iiGraphicAdjust.radial_blur_python
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/radial_blur_python.py"
                 "$<TARGET_FILE_DIR:_iigraphicadjust>" "${CMAKE_CURRENT_SOURCE_DIR}/src/Python")
         add_test(NAME iiGraphicAdjust.advanced.python
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/advanced_python.py"

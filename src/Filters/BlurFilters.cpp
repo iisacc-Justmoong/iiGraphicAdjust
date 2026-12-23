@@ -228,9 +228,14 @@ Result<Image> motionBlur(ImageView image, const MotionBlurOptions &o) {
     });
 }
 Result<Image> radialBlur(ImageView image, const RadialBlurOptions &o) {
+    return radialBlur(image, o, FilterBlurQuality::High);
+}
+Result<Image> radialBlur(ImageView image, const RadialBlurOptions &o, FilterBlurQuality quality) {
     if (!range(o.amount, 0, 100) || !range(o.centerX, 0, 1) || !range(o.centerY, 0, 1) ||
-        (o.method != RadialBlurMethod::Spin && o.method != RadialBlurMethod::Zoom))
+        (o.method != RadialBlurMethod::Spin && o.method != RadialBlurMethod::Zoom) ||
+        (quality != FilterBlurQuality::Low && quality != FilterBlurQuality::Medium && quality != FilterBlurQuality::High))
         return std::unexpected(fd::invalid());
+    const int maxIntervals = quality == FilterBlurQuality::Low ? 16 : quality == FilterBlurQuality::Medium ? 32 : 64;
     return fd::guarded(image, [&] {
         if (o.amount == 0)
             return detail::copy(image);
@@ -239,7 +244,7 @@ Result<Image> radialBlur(ImageView image, const RadialBlurOptions &o) {
             double dx = x - cx, dy = y - cy, r = std::hypot(dx, dy), a = o.amount * fd::pi / 180;
             int n = std::clamp(
                 int(std::ceil((o.method == RadialBlurMethod::Spin ? a : o.amount / 200) * r)), 1,
-                64);
+                maxIntervals);
             for (int j = 0; j <= n; ++j)
                 if (o.method == RadialBlurMethod::Spin) {
                     double t = (double(j) / n - .5) * a;

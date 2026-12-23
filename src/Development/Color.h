@@ -1,6 +1,8 @@
 #pragma once
 #include <iiGraphicAdjust/Image.h>
+#include <iiGraphicAdjust/Masks.h>
 #include <array>
+#include <optional>
 
 namespace iiGraphicAdjust {
 
@@ -81,4 +83,12 @@ struct MatchColorOptions final {
 // Reference dimensions may differ. Both images must contain positive-alpha pixels.
 [[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> matchColor(ImageView source, ImageView reference,
                                                           const MatchColorOptions& = {});
+// Optional selections independently weight the input and reference statistics
+// by coverage times straight alpha. Both images, optional masks and their
+// synchronization remain caller-owned for this synchronous call. The result
+// applies the inferred mapping to every visible input pixel; deciding where to
+// publish the result belongs to the caller. Empty weighted samples fail.
+[[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> matchColorSelection(ImageView source,ImageView reference,
+    std::optional<MaskView> sourceSelection,std::optional<MaskView> referenceSelection,
+    const MatchColorOptions& options = {});
 } // namespace iiGraphicAdjust

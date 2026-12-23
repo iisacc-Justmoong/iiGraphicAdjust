@@ -20,6 +20,7 @@ template<class T> T checked(Result<T> result) {
 // objects own their values; calls remain synchronous and require the GIL.
 void bindContent(py::module_&);
 void bindLayers(py::module_&);
+void bindRadialBlur(py::module_&);
 void bindGeometry(py::module_&);
 void bindScannedPhoto(py::module_&);
 void bindGalleryA(py::module_&);

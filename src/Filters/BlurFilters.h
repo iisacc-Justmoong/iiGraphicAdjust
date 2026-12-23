@@ -79,6 +79,10 @@ struct BlurPath final {
                                                               const MotionBlurOptions & = {});
 [[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> radialBlur(ImageView,
                                                               const RadialBlurOptions & = {});
+// The explicit quality selects an upper bound on integration intervals. The
+// existing overload remains equivalent to High for binary and visual stability.
+[[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> radialBlur(ImageView,
+    const RadialBlurOptions &, FilterBlurQuality quality);
 [[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> surfaceBlur(ImageView,
                                                                const SurfaceBlurOptions & = {});
 [[nodiscard]] IIGRAPHICADJUST_EXPORT Result<Image> unsharpMask(ImageView,

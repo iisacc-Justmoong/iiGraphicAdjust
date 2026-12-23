@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "6945c13178cf21127974d528f30224f6465a5f06e9448d017042dd4cf1e36b2a",
-    "bytes": 16718,
-    "line_count": 212,
+    "sha256": "7567899ebbd3e5a4486c0896fb578394f0c40346b1bedda315cb7b45929cb161",
+    "bytes": 17039,
+    "line_count": 219,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -71,7 +71,7 @@
       "kind": "paragraph",
       "start_line": 7,
       "end_line": 9,
-      "raw": "Package version: **0.6.3**. The scanned-photo SDK operation is implemented.\nThe macOS build and tests passed; Windows and Linux are cross-compiled.\nCongregation desktop integration passed macOS tests; other desktop cross builds are in progress.\n"
+      "raw": "Package version: **0.6.4**. The scanned-photo SDK operation is implemented.\nThe macOS build and tests passed; Windows and Linux are cross-compiled.\nCongregation desktop integration passed macOS tests; other desktop cross builds are in progress.\n"
     },
     {
       "id": "b000008",
@@ -85,7 +85,7 @@
       "kind": "paragraph",
       "start_line": 12,
       "end_line": 12,
-      "raw": "C++23 CPU SDK for raster color adjustment, image effects and alpha compositing. Version **0.6.3**. Processing uses caller-provided image data and the standard-only iiSDKCore Contracts foundation. The library does not create files; applications provide file loading and publishing separately, for example through iiFileProvider. There is no Qt dependency. See the [scanned-photo separation contract](docs/SCANNED_PHOTO_SPLIT.md).\n"
+      "raw": "C++23 CPU SDK for raster color adjustment, image effects and alpha compositing. Version **0.6.4**. Processing uses caller-provided image data and the standard-only iiSDKCore Contracts foundation. The library does not create files; applications provide file loading and publishing separately, for example through iiFileProvider. There is no Qt dependency. See the [scanned-photo separation contract](docs/SCANNED_PHOTO_SPLIT.md).\n"
     },
     {
       "id": "b000010",
@@ -409,7 +409,7 @@
       "kind": "list",
       "start_line": 76,
       "end_line": 79,
-      "raw": "- Tone: Brightness/Contrast, per-channel Levels and Curves, Exposure with offset/gamma, Shadows/Highlights, Invert, Posterize, Threshold, Equalize, Auto Levels/Auto Tone, Auto Contrast and Auto Color.\n- Color: targeted Hue/Saturation and colorize, Vibrance, tone-range Color Balance, six-color Black & White, Photo Filter, Channel Mixer, nine-range Selective Color, Desaturate, Replace Color and reference-image Match Color.\n- Mapping: Gradient Map and Color Lookup with 1D/3D `.cube` parsing, trilinear/tetrahedral interpolation and optional ordered dither.\n- HDR Toning: linear HDR input above one, ExposureGamma and HighlightCompression, normalized sRGB output.\n",
+      "raw": "- Tone: Brightness/Contrast, per-channel Levels and Curves, Exposure with offset/gamma, Shadows/Highlights, Invert, Posterize, Threshold, Equalize, Auto Levels/Auto Tone, Auto Contrast and Auto Color.\n- Color: targeted Hue/Saturation and colorize, Vibrance, tone-range Color Balance, six-color Black & White, Photo Filter, Channel Mixer, nine-range Selective Color, Desaturate, Replace Color and reference-image Match Color with independently weighted statistical selections.\n- Mapping: Gradient Map and Color Lookup with 1D/3D `.cube` parsing, trilinear/tetrahedral interpolation and optional ordered dither.\n- HDR Toning: linear HDR input above one, ExposureGamma and HighlightCompression, normalized sRGB output.\n",
       "items": [
         {
           "marker": "-",
@@ -418,7 +418,7 @@
         },
         {
           "marker": "-",
-          "text": "Color: targeted Hue/Saturation and colorize, Vibrance, tone-range Color Balance, six-color Black & White, Photo Filter, Channel Mixer, nine-range Selective Color, Desaturate, Replace Color and reference-image Match Color.",
+          "text": "Color: targeted Hue/Saturation and colorize, Vibrance, tone-range Color Balance, six-color Black & White, Photo Filter, Channel Mixer, nine-range Selective Color, Desaturate, Replace Color and reference-image Match Color with independently weighted statistical selections.",
           "checked": null
         },
         {
@@ -1004,6 +1004,57 @@
       "start_line": 212,
       "end_line": 212,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000112",
+      "kind": "blank",
+      "start_line": 213,
+      "end_line": 213,
+      "raw": "\n"
+    },
+    {
+      "id": "b000113",
+      "kind": "paragraph",
+      "start_line": 214,
+      "end_line": 215,
+      "raw": "---\n수정: Codex (GPT-6) · 2026-12-21 11:41 KST · Match Color의 독립 선택 통계와 패키지 버전을 반영한다.\n"
+    },
+    {
+      "id": "b000114",
+      "kind": "blank",
+      "start_line": 216,
+      "end_line": 216,
+      "raw": "\n"
+    },
+    {
+      "id": "b000115",
+      "kind": "heading",
+      "start_line": 217,
+      "end_line": 217,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000116",
+      "kind": "blank",
+      "start_line": 218,
+      "end_line": 218,
+      "raw": "\n"
+    },
+    {
+      "id": "b000117",
+      "kind": "list",
+      "start_line": 219,
+      "end_line": 219,
+      "raw": "- 변경: Codex | 2026-12-21T11:41:00+09:00 | Match Color의 선택 통계 API와 패키지 버전을 기록한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-21T11:41:00+09:00 | Match Color의 선택 통계 API와 패키지 버전을 기록한다.",
+          "checked": null
+        }
+      ]
     }
   ],
   "outline": [
@@ -1070,6 +1121,14 @@
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
       "start_line": 206
+    },
+    {
+      "block_id": "b000115",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 217
     }
   ],
   "indexes": {
@@ -1142,7 +1201,7 @@
         "block_id": "b000009",
         "label": "scanned-photo separation contract",
         "target": "docs/SCANNED_PHOTO_SPLIT.md",
-        "kind": "local",
+        "kind": "relative",
         "line": 12
       },
       {

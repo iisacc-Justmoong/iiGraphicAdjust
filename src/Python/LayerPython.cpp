@@ -1,5 +1,6 @@
 #include "AdvancedPython.h"
 #include <iiGraphicAdjust/objects/ToneObjects.h>
+#include <iiGraphicAdjust/objects/ColorObjects.h>
 
 namespace iiGraphicAdjust::python {
 namespace {
@@ -58,6 +59,19 @@ void bindLayers(py::module_& module) {
         .def("execute",[](const EqualizeSelectionPass& self,const Image& image,const Mask& selection) {
             return checked(self.execute(image.view(),selection.view()));
         });
+    py::class_<MatchColorOptions>(module,"MatchColorOptions")
+        .def(py::init<>()).def_readwrite("luminance",&MatchColorOptions::luminance)
+        .def_readwrite("color_intensity",&MatchColorOptions::colorIntensity)
+        .def_readwrite("fade",&MatchColorOptions::fade).def_readwrite("neutralize",&MatchColorOptions::neutralize);
+    py::class_<MatchColorSelectionPass>(module,"MatchColorSelectionPass")
+        .def(py::init<>()).def_readwrite("options",&MatchColorSelectionPass::options)
+        .def("execute",[](const MatchColorSelectionPass& self,const Image& source,const Image& reference,
+                          const Mask* sourceSelection,const Mask* referenceSelection) {
+            return checked(self.execute(source.view(),reference.view(),
+                sourceSelection ? std::optional<MaskView>{sourceSelection->view()} : std::nullopt,
+                referenceSelection ? std::optional<MaskView>{referenceSelection->view()} : std::nullopt));
+        },py::arg("source"),py::arg("reference"),py::arg("source_selection")=py::none(),
+          py::arg("reference_selection")=py::none());
     py::class_<ColorDecontaminationPass>(module,"ColorDecontaminationPass")
         .def(py::init<>()).def_readwrite("amount",&ColorDecontaminationPass::amount)
         .def_readwrite("minimum_coverage",&ColorDecontaminationPass::minimumCoverage)

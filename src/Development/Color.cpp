@@ -1,5 +1,6 @@
 #include <iiGraphicAdjust/Color.h>
 #include "Internal.h"
+#include "../Masks/MaskInternal.h"
 
 namespace iiGraphicAdjust {
 namespace {
@@ -90,10 +91,11 @@ std::array<double,9> rangeWeights(const Triple& c) {
             std::max(0.,2*lo-1),(1-chroma)*(1-std::abs(2*lightness-1)),std::max(0.,1-2*hi)};
 }
 struct Statistics final { Triple mean{},deviation{}; };
-Result<Statistics> statistics(ImageView image) {
+Result<Statistics> statistics(ImageView image,std::optional<MaskView> selection={}) {
     Statistics s; double weight=0;
-    for (const auto p:image.pixels) {
-        const double alpha=p.a; if (alpha==0) continue;
+    for (std::size_t i=0;i<image.pixels.size();++i) {
+        const auto p=image.pixels[i];
+        const double alpha=double(p.a)*(selection ? selection->coverage[i] : 1.); if (alpha==0) continue;
         weight+=alpha;
         const Triple c{detail::linear(p.r),detail::linear(p.g),detail::linear(p.b)};
         for (std::size_t j=0;j<3;++j) s.mean[j]+=alpha*c[j];
@@ -101,11 +103,12 @@ Result<Statistics> statistics(ImageView image) {
     if (weight==0) return std::unexpected(Error{ErrorCode::InvalidParameter,
                                               "Match Color requires visible pixels in both images"});
     for (auto& v:s.mean) v/=weight;
-    for (const auto p:image.pixels) {
-        if (p.a==0) continue;
+    for (std::size_t i=0;i<image.pixels.size();++i) {
+        const auto p=image.pixels[i];
+        const double alpha=double(p.a)*(selection ? selection->coverage[i] : 1.); if (alpha==0) continue;
         const Triple c{detail::linear(p.r),detail::linear(p.g),detail::linear(p.b)};
         for (std::size_t j=0;j<3;++j) {
-            const double d=c[j]-s.mean[j]; s.deviation[j]+=p.a*d*d;
+            const double d=c[j]-s.mean[j]; s.deviation[j]+=alpha*d*d;
         }
     }
     for (auto& v:s.deviation) v=std::sqrt(v/weight);
@@ -237,12 +240,22 @@ Result<Image> replaceColor(ImageView image,const ReplaceColorOptions& o) {
         store(p,interpolate(original,fromHsl(c),weight));
     });
 }
-Result<Image> matchColor(ImageView source,ImageView reference,const MatchColorOptions& o) {
+Result<Image> matchColorSelection(ImageView source,ImageView reference,std::optional<MaskView> sourceSelection,
+                                  std::optional<MaskView> referenceSelection,const MatchColorOptions& o) {
     const auto valid=detail::validate(source); if (!valid) return std::unexpected(valid.error());
     const auto referenceValid=detail::validate(reference); if (!referenceValid) return std::unexpected(referenceValid.error());
+    const auto maskValid=[](ImageView image,const std::optional<MaskView>& mask) -> Result<void> {
+        if (!mask) return {};
+        if (auto validMask=detail::validateMask(*mask);!validMask) return std::unexpected(validMask.error());
+        if (image.width!=mask->width || image.height!=mask->height)
+            return std::unexpected(Error{ErrorCode::SizeMismatch,"Match Color selection and image dimensions must match"});
+        return {};
+    };
+    if (auto checked=maskValid(source,sourceSelection);!checked) return std::unexpected(checked.error());
+    if (auto checked=maskValid(reference,referenceSelection);!checked) return std::unexpected(checked.error());
     if (!detail::inRange(o.luminance,0,2) || !detail::inRange(o.colorIntensity,0,2) || !detail::inRange(o.fade,0,1))
         return std::unexpected(invalid);
-    const auto from=statistics(source),to=statistics(reference);
+    const auto from=statistics(source,sourceSelection),to=statistics(reference,referenceSelection);
     if (!from) return std::unexpected(from.error()); if (!to) return std::unexpected(to.error());
     return transform(source,[&](Rgba& p) {
         if (o.fade==1) return;
@@ -257,5 +270,8 @@ Result<Image> matchColor(ImageView source,ImageView reference,const MatchColorOp
         for (auto& v:c) v=detail::encoded(y*o.luminance+(v-y)*o.colorIntensity);
         store(p,interpolate(c,original,o.fade));
     });
+}
+Result<Image> matchColor(ImageView source,ImageView reference,const MatchColorOptions& options) {
+    return matchColorSelection(source,reference,std::nullopt,std::nullopt,options);
 }
 } // namespace iiGraphicAdjust

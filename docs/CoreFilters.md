@@ -8,7 +8,7 @@ These individual functions are in `BlurFilters.h`, `DistortionFilters.h` and `Ut
 - Function/options: `boxBlur`; Accepted values: Rounded radius [0,2000] px; Processing: Separable sliding-window means with repeated edges, O(image pixels).
 - Function/options: `blur`, `blurMore`; Accepted values: None; Processing: Gaussian sigma .6 and 1.4.
 - Function/options: `motionBlur`; Accepted values: Angle [-360,360]°; distance [0,2000] px; Processing: Symmetric samples along the direction, repeated-edge bilinear sampling.
-- Function/options: `radialBlur`; Accepted values: Amount [0,100]; Spin/Zoom; x/y center [0,1]; Processing: Arc/radial integration with up to 65 samples.
+- Function/options: `radialBlur`; Accepted values: Amount [0,100]; Spin/Zoom; x/y center [0,1]; Low/Medium/High quality; Processing: Arc/radial integration using at most 17/33/65 samples respectively. The existing two-argument overload retains the exact High behavior.
 - Function/options: `surfaceBlur`; Accepted values: Radius [0,100]; threshold [0,255]; Processing: Alpha-weighted per-channel bilateral neighborhood with triangular range weight; source alpha retained.
 - Function/options: `unsharpMask`; Accepted values: Amount [0,500]%; radius [0,1000]; threshold [0,255]; Processing: Per-channel `original + amount/100*(original-blur)`, gated by channel difference. Source alpha retained.
 - Function/options: `filterSharpen`, `sharpenMore`, `sharpenEdges`; Accepted values: None; Processing: Unsharp recipes 60%/.5/0, 150%/.6/0 and 100%/.8/6.
@@ -23,6 +23,8 @@ These individual functions are in `BlurFilters.h`, `DistortionFilters.h` and `Ut
 - Function/options: `fieldBlur`; Accepted values: Up to 64 pins: x/y [0,1], blur [0,500]; Processing: Inverse-distance `1/(distance²+1)` interpolation of pin blur radii; with several pins the value at one pin also includes the other pins. Empty pins copy exactly.
 - Function/options: `spinBlur`; Accepted values: Up to 64 elliptical pins: x/y [0,1], radii [.001,2], angle [-180,180]°, blurAngle [0,360]°; Processing: Arc integration, bounded to 64 samples, feathered inside each ellipse.
 - Function/options: `pathBlur`; Accepted values: Up to 64 paths, ≤4096 total normalized [0,1] points, at least 2 per path; speed [0,500], taper [0,100]; Processing: Segment-based closest tangent, length/inverse-distance direction mixture and longitudinal taper; up to 64 symmetric samples. Degenerate paths have no blur.
+
+Radial Blur의 C++ `objects::RadialBlur`는 `quality`를 보유하며 기본값은 기존 결과와 같은 High이다. 선택적인 Python 모듈은 `RadialBlurOptions`, `RadialBlurMethod`, `FilterBlurQuality`와 `radial_blur(image, options, quality)`를 제공한다. 입력 이미지는 호출 동안만 빌리고 결과는 독립 저장소를 소유하며, 잘못된 값은 Python에서 `ValueError`이다.
 
 Gaussian, box, motion, radial, shape, lens and blur-gallery operations filter transported alpha with RGB. Surface/Smart Blur, unsharp, Smart Sharpen, High Pass and Despeckle retain source coverage and invisible input values. Blur Gallery paths/pins are caller-supplied values; the SDK does not own interactive pin or path state. The SDK's bounded sigma levels and sampling differ from the reference's exact per-pixel render. This preserves the actual algorithm class without claiming exact bitwise output.
 
@@ -61,3 +63,10 @@ Median and morphology exclude invisible neighbor RGB; the reference's independen
 Square box/Gaussian approximation/guided filtering and square morphology are linear in pixel count; explicit small Gaussian kernels, disc median/morphology and Surface Blur scale with neighborhood size. Shape Blur uses row prefix sums but still scales with radius; large-radius disc filters can be expensive on photo-size images. Public radius bounds prevent coordinate overflows, not a latency guarantee. Full-frame arrays can consume substantial memory and allocations return explicit errors.
 
 `tests/core_filters.cpp` checks numerical box/weighted-alpha averages, threshold/detail behavior, exact offset permutations, neutral remaps, centered displacement maps, impulse medians/extrema, HSB/HSL round trips, retained-field reconstruction, seeded noise, hidden-RGB isolation, thin images, malformed geometry and all enum/number bounds. Legacy 0.1 effects and 0.2/0.3 operations retain their existing regression suites.
+
+---
+수정: Codex (GPT-6) · 2026-12-21 18:15 KST · Radial Blur 품질과 Python 계약 추가
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-21T18:15:00+09:00 | Radial Blur 품질별 표본과 기존 호출 호환성, Python 경로를 기록한다.

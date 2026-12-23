@@ -108,6 +108,22 @@ void blurCases() {
           "encoded premultiplication hides transparent blue");
     for (auto method : {RadialBlurMethod::Spin, RadialBlurMethod::Zoom})
         contract(radialBlur(view, {20, method}), view);
+    // A large, high-frequency fixture drives each quality to its distinct
+    // interval limit. The old entry point must remain bit-identical to High.
+    const auto radialSource=fixture(100,100);
+    for (auto method : {RadialBlurMethod::Spin, RadialBlurMethod::Zoom}) {
+        const RadialBlurOptions options{100,method,0,0};
+        const auto legacy=radialBlur(radialSource.view(),options);
+        const auto low=radialBlur(radialSource.view(),options,FilterBlurQuality::Low);
+        const auto medium=radialBlur(radialSource.view(),options,FilterBlurQuality::Medium);
+        const auto high=radialBlur(radialSource.view(),options,FilterBlurQuality::High);
+        check(legacy && low && medium && high && legacy->pixels==high->pixels,
+              "radial legacy overload retains High samples");
+        check(low && medium && high && low->pixels!=medium->pixels && medium->pixels!=high->pixels,
+              "radial quality selects distinct sampling");
+        check(!radialBlur(radialSource.view(),options,FilterBlurQuality(99)),
+              "radial rejects invalid quality");
+    }
     for (unsigned s = 0; s <= 8; ++s)
         contract(shapeBlur(view, {3, BlurShape(s)}), view);
     for (unsigned q = 0; q <= 2; ++q)

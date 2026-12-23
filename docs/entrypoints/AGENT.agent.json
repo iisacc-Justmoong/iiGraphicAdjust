@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "AGENT.md",
-    "sha256": "68782d8387a754ac6b3a78e38711176c16fbdc0ff2efac109cb9c940127c5fd6",
-    "bytes": 1696,
-    "line_count": 22,
+    "sha256": "f40b171fc6fead5a554f6c7166f3f5676f5bf6ff6d6eab64b26690785673d664",
+    "bytes": 2006,
+    "line_count": 29,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -156,6 +156,57 @@
       "start_line": 22,
       "end_line": 22,
       "raw": "<!-- workspace-docs:agent:end -->\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 23,
+      "end_line": 23,
+      "raw": "\n"
+    },
+    {
+      "id": "b000015",
+      "kind": "paragraph",
+      "start_line": 24,
+      "end_line": 25,
+      "raw": "---\n수정: Codex (GPT-6) · 2026-12-21 11:40 KST · 누락된 에이전트 진입 문서를 기존 지침과 검증된 투영에서 복원한다.\n"
+    },
+    {
+      "id": "b000016",
+      "kind": "blank",
+      "start_line": 26,
+      "end_line": 26,
+      "raw": "\n"
+    },
+    {
+      "id": "b000017",
+      "kind": "heading",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000018",
+      "kind": "blank",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "\n"
+    },
+    {
+      "id": "b000019",
+      "kind": "list",
+      "start_line": 29,
+      "end_line": 29,
+      "raw": "- 변경: Codex | 2026-12-21T11:40:00+09:00 | 기존 지침 및 파생 문서에 일치하는 누락된 진입 문서를 복원한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-21T11:40:00+09:00 | 기존 지침 및 파생 문서에 일치하는 누락된 진입 문서를 복원한다.",
+          "checked": null
+        }
+      ]
     }
   ],
   "outline": [
@@ -174,6 +225,14 @@
       "title": "문서 구조와 에이전트 탐색",
       "anchor": "문서-구조와-에이전트-탐색",
       "start_line": 7
+    },
+    {
+      "block_id": "b000017",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 27
     }
   ],
   "indexes": {

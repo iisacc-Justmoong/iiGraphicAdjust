@@ -45,8 +45,10 @@ struct MotionBlur final {
 struct RadialBlur final {
     inline static constexpr OperationInfo info{"blur.radialBlur", "RadialBlur", "blur"};
     RadialBlurOptions options;
+    // High retains the pre-quality operation's sampling and default results.
+    FilterBlurQuality quality = FilterBlurQuality::High;
     [[nodiscard]] Result<Image> apply(ImageView image) const {
-        return iiGraphicAdjust::radialBlur(image, options);
+        return iiGraphicAdjust::radialBlur(image, options, quality);
     }
 };
 
